@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3F51B5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="English Coach" />
+  <title>Daily English Coach</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233F51B5'/%3E%3Ctext x='50' y='66' font-family='Arial,sans-serif' font-size='52' font-weight='bold' text-anchor='middle' fill='%23FFFFFF'%3EEC%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #3F51B5;
+      --primary-container: #E0E7FF;
+      --on-primary: #FFFFFF;
+      --on-primary-container: #1E296B;
+      --secondary: #00897B;
+      --secondary-container: #CCFBF1;
+      --on-secondary-container: #004D40;
+      --tertiary: #D97706;
+      --tertiary-container: #FEF3C7;
+      --error: #DC2626;
+      --error-container: #FEE2E2;
+      --success: #16A34A;
+      --success-container: #DCFCE7;
+      --bg: #F6F7FB;
+      --surface: #FFFFFF;
+      --surface-variant: #EEF0F6;
+      --outline: #D8DCE6;
+      --text: #1A1C24;
+      --text-muted: #5A6072;
+      --shadow: 0 2px 10px rgba(26, 28, 36, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --nav-height: 68px;
+      --header-height: 60px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #818CF8;
+      --primary-container: #283059;
+      --on-primary: #0F172A;
+      --on-primary-container: #E0E7FF;
+      --secondary: #2DD4BF;
+      --secondary-container: #134E4A;
+      --on-secondary-container: #CCFBF1;
+      --tertiary: #FBBF24;
+      --tertiary-container: #451A03;
+      --error: #F87171;
+      --error-container: #450A0A;
+      --success: #4ADE80;
+      --success-container: #052E16;
+      --bg: #0F111A;
+      --surface: #181B27;
+      --surface-variant: #222638;
+      --outline: #2E344B;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Top App Bar */
+    .app-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--header-height);
+      background: var(--surface);
+      border-bottom: 1px solid var(--outline);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; gap: 8px;
+      box-shadow: var(--shadow);
+    }
+    .app-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .app-logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .app-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .app-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    .btn-chip {
+      border: 1px solid var(--outline); background: var(--surface-variant);
+      color: var(--text); border-radius: 999px;
+      padding: 6px 10px; font-size: 12px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn-chip:active { transform: scale(0.96); }
+    .btn-chip.primary {
+      background: var(--primary); color: var(--on-primary); border-color: transparent;
+    }
+    .btn-chip.secondary {
+      background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent;
+    }
+    .btn-icon {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: var(--surface-variant); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px;
+    }
+    .btn-icon:active { transform: scale(0.94); }
+
+    /* Main Container */
+    main {
+      max-width: 780px; margin: 0 auto;
+      padding: calc(var(--header-height) + 12px) 14px calc(var(--nav-height) + 24px);
+    }
+
+    /* Day Strip */
+    .day-strip {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex-shrink: 0; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--outline); background: var(--surface);
+      color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .day-pill.active {
+      background: var(--primary); color: var(--on-primary); border-color: var(--primary);
+    }
+    .day-pill.done::after { content: "✓"; font-weight: 800; }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px;
+      border: 1px solid var(--outline); box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 7px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+    }
+    .badge-primary { background: var(--primary-container); color: var(--on-primary-container); }
+    .badge-secondary { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .badge-warn { background: var(--tertiary-container); color: var(--tertiary); }
+    .badge-error { background: var(--error-container); color: var(--error); }
+    .badge-success { background: var(--success-container); color: var(--success); }
+
+    /* Sub-Tabs */
+    .sub-tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      flex-shrink: 0; padding: 8px 13px; border-radius: 12px;
+      border: 1px solid var(--outline); background: var(--surface);
+      color: var(--text-muted); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--primary-container); color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 16px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-tonal { background: var(--primary-container); color: var(--on-primary-container); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--outline); }
+    .btn-danger { background: var(--error); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
+
+    /* Timer Widget */
+    .timer-hero {
+      background: linear-gradient(135deg, var(--primary), #5C6BC0);
+      color: #fff; border: none;
+    }
+    [data-theme="dark"] .timer-hero {
+      background: linear-gradient(135deg, #312E81, #1E3A8A);
+    }
+    .timer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .timer-digits { font-size: 38px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; line-height: 1; }
+    .progress-track {
+      height: 8px; border-radius: 999px; background: rgba(255,255,255,0.22);
+      overflow: hidden; margin-top: 12px;
+    }
+    .progress-fill { height: 100%; background: #4ADE80; width: 0%; transition: width 0.3s ease; }
+    .progress-track-light { height: 8px; border-radius: 999px; background: var(--surface-variant); overflow: hidden; }
+    .progress-fill-primary { height: 100%; background: var(--primary); transition: width 0.3s ease; }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--outline); border-radius: var(--radius-sm);
+      padding: 12px 10px; text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Checklist */
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--outline); margin-bottom: 8px;
+      background: var(--surface); cursor: pointer; transition: background 0.15s;
+    }
+    .check-item.checked {
+      background: var(--success-container); border-color: var(--success);
+    }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+      font-size: 13px; font-weight: 800; color: #fff;
+    }
+    .check-item.checked .check-box { background: var(--success); border-color: var(--success); }
+
+    /* 3D Flip Flashcard */
+    .flashcard-wrap { perspective: 1000px; margin-bottom: 14px; }
+    .flashcard-inner {
+      position: relative; width: 100%; min-height: 255px;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d; cursor: pointer;
+    }
+    .flashcard-inner.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .flashcard-back { transform: rotateY(180deg); background: var(--surface); }
+    .word-big { font-size: 28px; font-weight: 800; color: var(--primary); margin: 4px 0; }
+    .ipa-text { font-family: 'Courier New', monospace; font-size: 14px; color: var(--secondary); font-weight: 600; }
+    .stress-pill {
+      display: inline-block; margin-top: 6px; padding: 4px 10px; border-radius: 8px;
+      background: var(--surface-variant); font-size: 13px; font-weight: 700;
+    }
+    .remember-box {
+      background: var(--tertiary-container); color: #92400E;
+      padding: 9px 12px; border-radius: 10px; font-size: 13px; margin-top: 8px;
+    }
+    [data-theme="dark"] .remember-box { color: #FDE68A; }
+
+    /* Lists & Drills */
+    .item-row {
+      padding: 12px; border-radius: var(--radius-sm);
+      background: var(--surface-variant); margin-bottom: 9px;
+    }
+    .fix-bad { color: var(--error); text-decoration: line-through; font-size: 13px; }
+    .fix-good { color: var(--success); font-weight: 700; font-size: 14px; }
+
+    /* Quiz Options */
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 11px 14px; margin-bottom: 8px;
+      border-radius: 12px; border: 1px solid var(--outline); background: var(--surface);
+      color: var(--text); font-size: 14px; cursor: pointer; font-weight: 500;
+    }
+    .quiz-opt.correct { background: var(--success-container); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--error-container); border-color: var(--error); color: var(--error); }
+
+    /* IPA Grid */
+    .ipa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 9px; }
+    .ipa-tile {
+      background: var(--surface-variant); border: 1px solid var(--outline);
+      border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer;
+    }
+    .ipa-tile.active { border-color: var(--primary); background: var(--primary-container); }
+    .ipa-sym { font-size: 22px; font-weight: 800; color: var(--primary); }
+    .ipa-ex { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Form Controls */
+    textarea, input[type="text"], input[type="password"], select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--outline); background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 14px; outline: none;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--primary); }
+
+    /* Shadowing Word Highlight */
+    .word-hit { color: var(--success); font-weight: 700; }
+    .word-miss { color: var(--error); text-decoration: underline wavy var(--error); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-height); background: var(--surface);
+      border-top: 1px solid var(--outline);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; font-size: 11px; font-weight: 600; cursor: pointer; padding: 0;
+    }
+    .nav-pill {
+      padding: 4px 14px; border-radius: 999px; font-size: 18px; line-height: 1.1;
+      transition: background 0.15s;
+    }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active .nav-pill { background: var(--primary-container); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border-radius: var(--radius);
+      max-width: 480px; width: 100%; padding: 20px; max-height: 88vh; overflow-y: auto;
+      border: 1px solid var(--outline); box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+
+    /* Accordion / Details */
+    details {
+      border: 1px solid var(--outline); border-radius: var(--radius-sm);
+      padding: 10px 12px; margin-bottom: 10px; background: var(--surface);
+    }
+    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+
+    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .space-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: calc(var(--nav-height) + 14px); left: 50%; transform: translateX(-50%);
+      background: #1E293B; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; z-index: 300; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+    a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .mic-pulse { animation: pulse 1.2s infinite; }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220,38,38,0.6); }
+      70% { box-shadow: 0 0 0 12px rgba(220,38,38,0); }
+      100% { box-shadow: 0 0 0 0 rgba(220,38,38,0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header class="app-bar">
+    <div class="app-title-wrap">
+      <div class="app-logo">EC</div>
+      <div>
+        <div class="app-title">Daily English Coach</div>
+      </div>
+    </div>
+    <div class="app-actions">
+      <button class="btn-chip primary" id="btnAddAiDay" title="Generate Next Day">✨ + AI Day</button>
+      <button class="btn-icon" id="btnTheme" title="Toggle Dark Mode">🌙</button>
+      <button class="btn-icon" id="btnSettings" title="Settings & API Key">⚙️</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Day Selector Strip -->
+    <div class="day-strip" id="dayStrip"></div>
+
+    <!-- TAB 1: TODAY -->
+    <section id="tab-today" class="tab-panel">
+      <!-- 30-Min Timer & Read Aloud -->
+      <div class="card timer-hero">
+        <div class="timer-row">
+          <div>
+            <div style="font-size:12px; opacity:0.88; font-weight:600;" id="todayDaySubtitle">Day 1 • 30-Minute Session</div>
+            <div class="timer-digits" id="timerDisplay">30:00</div>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-sm" style="background:#fff; color:#1E296B;" id="btnTimerToggle">▶ Start</button>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.2); color:#fff;" id="btnTimerReset">↺ Reset</button>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="timerProgress"></div></div>
+
+        <div class="space-between mt-12" style="padding-top:10px; border-top:1px solid rgba(255,255,255,0.2);">
+          <div class="flex-row">
+            <button class="btn btn-sm" style="background:#14B8A6; color:#fff;" id="btnReadDayAloud">🔊 Read Day Aloud</button>
+            <button class="btn btn-sm hidden" style="background:#EF4444; color:#fff;" id="btnStopReadAloud">⏹ Stop</button>
+          </div>
+          <div class="flex-row" style="gap:4px;">
+            <span style="font-size:11px; opacity:0.85;">Speed:</span>
+            <button class="btn-chip speed-btn" data-speed="0.75" style="padding:3px 8px;">0.75x</button>
+            <button class="btn-chip speed-btn primary" data-speed="1.0" style="padding:3px 8px; background:#fff; color:#1E296B;">1.0x</button>
+            <button class="btn-chip speed-btn" data-speed="1.2" style="padding:3px 8px;">1.2x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Stats -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="statStreak">0 🔥</div>
+          <div class="stat-lbl">Day Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statMastered">0</div>
+          <div class="stat-lbl">Words Mastered</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statTodayPct">0%</div>
+          <div class="stat-lbl">Today's Goal</div>
+        </div>
+      </div>
+
+      <!-- 7 Timed Blocks Checklist -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 Today's 30-Min Checklist</h2>
+          <span class="badge badge-primary" id="todayPdfFocus">Monday Rotation</span>
+        </div>
+        <div id="checklistContainer"></div>
+      </div>
+
+      <!-- Collapsible 9 PDF Study Library & Weekly Rotation -->
+      <details>
+        <summary>
+          <span>📚 9 Google Drive PDF Study Library & Weekly Plan</span>
+          <span class="badge badge-secondary">Tap to open</span>
+        </summary>
+        <div class="mt-12">
+          <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Weekly PDF Rotation</div>
+          <div class="item-row" style="font-size:13px;">
+            <div><strong>Mon:</strong> Level 1 Basic Grammar + 60-Day Mastery (Phase 1)</div>
+            <div><strong>Tue:</strong> 200+ Common Mistakes + 90-Day Flashcards</div>
+            <div><strong>Wed:</strong> 200+ Corporate Phrases & Idioms + 60-Day Phase 2</div>
+            <div><strong>Thu:</strong> Level 2 Advanced Grammar + 90-Day Flashcards</div>
+            <div><strong>Fri:</strong> Professional Communication Book + 60-Day Mastery</div>
+            <div><strong>Sat:</strong> FRAMEWORK.pdf (PREP, STAR, Rule of 3)</div>
+            <div><strong>Sun:</strong> Fun Weekly Recap, Quiz & Voice Roleplay</div>
+          </div>
+
+          <div style="font-weight:700; font-size:13px; margin:10px 0 6px;">Your 9 Google Drive PDFs</div>
+          <div id="pdfLibraryList"></div>
+
+          <div class="item-row mt-8" style="font-size:12px;">
+            <strong>📱 Android Home Screen Tip:</strong> Open this hosted link in <strong>Chrome</strong> → tap <strong>⋮ (Menu)</strong> → <strong>Add to Home screen</strong> so it launches like a native app with mic support.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- TAB 2: VOCAB & SLANG -->
+    <section id="tab-vocab" class="tab-panel hidden">
+      <div class="sub-tabs" id="vocabSubTabs">
+        <button class="sub-tab active" data-sub="flashcards">🃏 Flashcards</button>
+        <button class="sub-tab" data-sub="novery">⚡ Stop Saying "Very"</button>
+        <button class="sub-tab" data-sub="slang">💬 Slang & Idioms (37)</button>
+      </div>
+
+      <!-- Flashcards Sub-panel -->
+      <div id="vocab-flashcards">
+        <div class="space-between mb-8">
+          <span class="muted" id="cardCounter">Card 1 of 7</span>
+          <div class="flex-row">
+            <button class="btn btn-outline btn-sm" id="btnPrevCard">← Prev</button>
+            <button class="btn btn-primary btn-sm" id="btnNextCard">Next →</button>
+          </div>
+        </div>
+
+        <div class="flashcard-wrap">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-face flashcard-front" id="flashcardFront"></div>
+            <div class="flashcard-face flashcard-back" id="flashcardBack"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">All Words for This Day</h3>
+            <span class="badge badge-success" id="dayMasteryBadge">0/7 Mastered</span>
+          </div>
+          <div id="dayWordList"></div>
+        </div>
+      </div>
+
+      <!-- Stop Saying Very Sub-panel -->
+      <div id="vocab-novery" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">⚡ Power Vocabulary: Stop Saying "Very"</h3>
+            <span class="badge badge-primary">Level 2 Grammar</span>
+          </div>
+          <p class="muted" style="margin-top:0;">Tap the speaker icon to practice natural executive replacements.</p>
+          <div id="noVeryList"></div>
+        </div>
+      </div>
+
+      <!-- Slang & Idioms Sub-panel -->
+      <div id="vocab-slang" class="hidden">
+        <div class="sub-tabs" id="slangFilters">
+          <button class="sub-tab active" data-filter="all">All (37)</button>
+          <button class="sub-tab" data-filter="slang">Modern Slang</button>
+          <button class="sub-tab" data-filter="corporate">Corporate Casual</button>
+          <button class="sub-tab" data-filter="phrasal">Phrasal Verbs</button>
+          <button class="sub-tab" data-filter="idiom">Idioms</button>
+        </div>
+        <div id="slangList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAMMAR & LINKS -->
+    <section id="tab-grammar" class="tab-panel hidden">
+      <div class="sub-tabs" id="grammarSubTabs">
+        <button class="sub-tab active" data-sub="links">🔗 Link Words</button>
+        <button class="sub-tab" data-sub="rules">📘 Rules & Fixes</button>
+        <button class="sub-tab" data-sub="tenses">⏱️ 12 Tenses</button>
+        <button class="sub-tab" data-sub="wh">❓ WH & Modals</button>
+        <button class="sub-tab" data-sub="quiz">🎯 Quiz (12 Q)</button>
+      </div>
+
+      <!-- Link Words -->
+      <div id="grammar-links">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🔗 Connecting Link Words</h3>
+            <span class="badge badge-secondary">Fluency Boost</span>
+          </div>
+          <div id="linkWordsRef"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">✏️ Fill-in-the-Blank Micro-Drill</h3>
+            <span class="badge badge-primary" id="linkDrillScore">0/6</span>
+          </div>
+          <div id="linkDrillContainer"></div>
+        </div>
+      </div>
+
+      <!-- Rules & Top 10 Fixes -->
+      <div id="grammar-rules" class="hidden">
+        <div class="card" id="dayGrammarRuleCard"></div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🛠️ Top 10 Common Grammar Mistake Fixes</h3>
+            <span class="badge badge-warn">200+ Mistakes PDF</span>
+          </div>
+          <div id="topMistakesList"></div>
+        </div>
+      </div>
+
+      <!-- 12 Tenses -->
+      <div id="grammar-tenses" class="hidden">
+        <div class="card">
+          <div class="space-between mb-8">
+            <h3 class="card-title">⏱️ 12 Tenses Workout</h3>
+            <div class="flex-row">
+              <button class="btn-chip primary" id="btnDaily8">Daily 8</button>
+              <button class="btn-chip" id="btnAll12">All 12</button>
+            </div>
+          </div>
+          <p class="muted" style="margin-top:0;">Read each workplace sentence out loud and tap 🔊 to match rhythm.</p>
+          <div id="tensesList"></div>
+        </div>
+      </div>
+
+      <!-- WH & Modals -->
+      <div id="grammar-wh" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">❓ WH-Questions Rapid-Fire</h3>
+            <span class="badge badge-primary">Speak Aloud</span>
+          </div>
+          <div id="whList"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🤝 Modal Verb Questions (Can / Could / Should / Must)</h3>
+            <span class="badge badge-secondary">Polite Tone</span>
+          </div>
+          <div id="modalList"></div>
+        </div>
+      </div>
+
+      <!-- 12-Question Quiz -->
+      <div id="grammar-quiz" class="hidden">
+        <div class="card">
+          <div class="space-between mb-8">
+            <h3 class="card-title">🎯 12-Question Mastery Quiz</h3>
+            <span class="badge badge-primary" id="quizScoreBadge">Score: 0/12</span>
+          </div>
+          <div id="quizContainer"></div>
+          <button class="btn btn-tonal mt-12" id="btnResetQuiz" style="width:100%;">↺ Restart Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPEAKING -->
+    <section id="tab-speaking" class="tab-panel hidden">
+      <div class="sub-tabs" id="speakingSubTabs">
+        <button class="sub-tab active" data-sub="frameworks">🧩 Frameworks</button>
+        <button class="sub-tab" data-sub="roleplay">🎭 Roleplay (6)</button>
+        <button class="sub-tab" data-sub="coach">🎙️ AI Coach</button>
+      </div>
+
+      <!-- 60-Second Speaking Timer Banner -->
+      <div class="card" style="background:var(--primary-container); border-color:var(--primary);">
+        <div class="space-between">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--on-primary-container);">⏱️ 60-SECOND SPEAKING TIMER</div>
+            <div style="font-size:26px; font-weight:800; color:var(--on-primary-container);" id="speakTimerDisp">01:00</div>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-primary btn-sm" id="btnSpeakTimerToggle">▶ Start 60s</button>
+            <button class="btn btn-outline btn-sm" style="background:var(--surface);" id="btnSpeakTimerReset">↺</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frameworks -->
+      <div id="speaking-frameworks">
+        <div id="frameworksList"></div>
+      </div>
+
+      <!-- Roleplay Studio -->
+      <div id="speaking-roleplay" class="hidden">
+        <div id="roleplayList"></div>
+      </div>
+
+      <!-- AI Speaking Coach -->
+      <div id="speaking-coach" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🎙️ Speaking Challenge & Coach</h3>
+            <span class="badge badge-secondary" id="coachModeBadge">Smart Offline + AI</span>
+          </div>
+          <div class="item-row" id="todayChallengePrompt"></div>
+
+          <div class="flex-row mt-12 mb-8">
+            <button class="btn btn-danger" id="btnMicCoach" style="flex:1;">🎙️ Tap to Speak</button>
+            <button class="btn btn-outline" id="btnClearCoach">Clear</button>
+          </div>
+          <textarea id="coachInput" rows="4" placeholder="Tap the microphone to speak or type 2–3 sentences about your workday..."></textarea>
+
+          <button class="btn btn-primary mt-12" id="btnAnalyzeSpeech" style="width:100%;">✨ Get Coach Feedback (Original → Natural → Why)</button>
+          <div id="coachFeedbackBox" class="mt-12"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PHONETICS -->
+    <section id="tab-phonetics" class="tab-panel hidden">
+      <div class="sub-tabs" id="phoneticsSubTabs">
+        <button class="sub-tab active" data-sub="ipa">🔤 IPA Board</button>
+        <button class="sub-tab" data-sub="pairs">👂 Minimal Pairs</button>
+        <button class="sub-tab" data-sub="stress">🎯 Stress & Silent</button>
+        <button class="sub-tab" data-sub="shadow">🗣️ Shadowing Lab</button>
+      </div>
+
+      <!-- IPA Board -->
+      <div id="phonetics-ipa">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🔤 Interactive IPA Sound Board</h3>
+            <span class="badge badge-primary">Tap to Hear</span>
+          </div>
+          <div class="ipa-grid" id="ipaGrid"></div>
+          <div id="ipaDetailBox" class="item-row mt-12">
+            Tap any sound tile above to hear examples and see exact tongue/mouth placement tips.
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Pairs & Ear Quiz -->
+      <div id="phonetics-pairs" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">👂 Listen & Pick Ear Quiz</h3>
+            <span class="badge badge-success" id="earQuizScore">0/0</span>
+          </div>
+          <p class="muted" style="margin-top:0;">Tap <strong>Play Word</strong>, listen carefully, and choose which word you heard.</p>
+          <div class="flex-row mb-8">
+            <button class="btn btn-primary" id="btnPlayEarWord">🔊 Play Word</button>
+            <button class="btn btn-outline btn-sm" id="btnSlowEarWord">🐢 Slow (0.7x)</button>
+            <button class="btn btn-tonal btn-sm" id="btnNextEarPair">Next Pair →</button>
+          </div>
+          <div class="flex-row" id="earQuizChoices"></div>
+          <div id="earQuizFeedback" class="mt-8" style="font-size:13px; font-weight:600;"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-8">📋 All 16 Minimal Pairs</h3>
+          <div id="minimalPairsList"></div>
+        </div>
+      </div>
+
+      <!-- Word Stress & Silent Letters -->
+      <div id="phonetics-stress" class="hidden">
+        <div class="card">
+          <h3 class="card-title mb-8">🎯 Today's Word Stress Coach</h3>
+          <div id="dayStressList"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title mb-8">🔀 Noun vs. Verb Stress Shifts</h3>
+          <div id="stressShiftList"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title mb-8">🤫 Tricky Silent Letters</h3>
+          <div id="silentLettersList"></div>
+        </div>
+      </div>
+
+      <!-- Connected Speech & Shadowing Lab -->
+      <div id="phonetics-shadow" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">🗣️ Today's Shadowing Lab</h3>
+            <span class="badge badge-secondary">Accuracy Check</span>
+          </div>
+          <div class="item-row" id="shadowSentenceBox" style="font-size:15px; line-height:1.6;"></div>
+          <div class="flex-row mt-8">
+            <button class="btn btn-tonal btn-sm" id="btnShadowSlow">🐢 Slow (0.75x)</button>
+            <button class="btn btn-primary btn-sm" id="btnShadowNormal">🔊 Normal (1.0x)</button>
+            <button class="btn btn-danger btn-sm" id="btnShadowMic">🎙️ Record Shadow</button>
+          </div>
+          <div id="shadowResultBox" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title mb-8">🌊 Connected Speech & Linking</h3>
+          <div id="connectedSpeechList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="today">
+      <span class="nav-pill">☀️</span><span>Today</span>
+    </button>
+    <button class="nav-btn" data-tab="vocab">
+      <span class="nav-pill">🃏</span><span>Vocab</span>
+    </button>
+    <button class="nav-btn" data-tab="grammar">
+      <span class="nav-pill">📘</span><span>Grammar</span>
+    </button>
+    <button class="nav-btn" data-tab="speaking">
+      <span class="nav-pill">🎙️</span><span>Speaking</span>
+    </button>
+    <button class="nav-btn" data-tab="phonetics">
+      <span class="nav-pill">🔤</span><span>Phonetics</span>
+    </button>
+  </nav>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="space-between mb-8">
+        <h3 class="card-title">⚙️ App Settings</h3>
+        <button class="btn-icon" id="btnCloseSettings">✕</button>
+      </div>
+      <p class="muted" style="margin-top:0;">
+        Your progress and optional API key are saved <strong>only inside your browser's localStorage</strong>—nothing is ever committed to your GitHub repo.
+      </p>
+
+      <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">
+        Optional Gemini API Key (for Live AI Coach & Unlimited AI Days)
+      </label>
+      <input type="password" id="apiKeyInput" placeholder="AIza... (leave blank to use built-in offline coach)" />
+      <div class="flex-row mt-8">
+        <button class="btn btn-primary btn-sm" id="btnSaveApiKey">Save Key Locally</button>
+        <button class="btn btn-outline btn-sm" id="btnClearApiKey">Remove Key</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--outline); margin:16px 0;" />
+
+      <label style="font-size:13px; font-weight:700; display:block; margin-bottom:4px;">Voice Accent Preference</label>
+      <select id="voiceSelect"></select>
+
+      <hr style="border:none; border-top:1px solid var(--outline); margin:16px 0;" />
+
+      <div class="space-between">
+        <span class="muted">Reset all saved streaks & checkboxes</span>
+        <button class="btn btn-danger btn-sm" id="btnResetProgress">Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA: 9 PDF LIBRARY ====================
+const PDF_LIBRARY = [
+  { name: "Speak Bro Level 1 Basic Grammar.pdf", desc: "194 pages • 12 tenses, WH-questions, modals, routines, word order", url: "https://drive.google.com/file/d/1soySsnbhsE9wk2YYfsTQNc_3YELGx5vs/view?usp=drivesdk" },
+  { name: "Speak Bro Level 2 Grammar.pdf", desc: "129 pages • Conditionals, phrasal verbs, linkers, passive voice, replacing 'very'", url: "https://drive.google.com/file/d/1BMlOYXLeSyJWthRRtHkNCwFqTynGiLhm/view?usp=drivesdk" },
+  { name: "200+ Common Grammar Mistakes.pdf", desc: "Side-by-side error fixes with plain explanations", url: "https://drive.google.com/file/d/1YqzKbPFUn9l7I1TKdhT5j0a1YHHK-0_B/view?usp=drivesdk" },
+  { name: "200+ Common Corporate Phrases & Idioms.pdf", desc: "High-frequency workplace idioms & expressions", url: "https://drive.google.com/file/d/1atCVO-VIllBOZ5GudkH7Ss55N8CD5IV6/view?usp=drivesdk" },
+  { name: "Professional Communication Book.pdf", desc: "234 pages • Polite disagreement, hosting meetings, avoiding fillers", url: "https://drive.google.com/file/d/19ql4W0vswtGKMHCDBiouVXqj8zG4ebvn/view?usp=drivesdk" },
+  { name: "FRAMEWORK.pdf", desc: "46 pages • 22 speaking frameworks (PREP, STAR, SCQA, Rule of 3)", url: "https://drive.google.com/file/d/1x0u3mimieSafJLC2AF9DYEKmXBKSc3PF/view?usp=drivesdk" },
+  { name: "60-Day Mastery — Phase 1 (Days 01–15).pdf", desc: "IT/corporate vocab with IPA, WH/modals, idioms & phrasal verbs", url: "https://drive.google.com/file/d/1Iw2StbtwzGLcID1kgSs-ns6WWd8uVQt1/view?usp=drivesdk" },
+  { name: "60-Day Mastery — Phase 2 (Days 16–30).pdf", desc: "Advanced tech vocab, concurrency, SLAs, obligation modals & negotiation", url: "https://drive.google.com/file/d/1eGzLy59GwBufSX9PXgJVIK-4k17wT8vW/view?usp=drivesdk" },
+  { name: "English 90-Day Flashcards (Day 1–20).pdf", desc: "380 flashcards with Remember hooks, WH & modal questions", url: "https://drive.google.com/file/d/1c-UNn6wJLDfJvI0sie9go7-pt1QCjssO/view?usp=drivesdk" }
+];
+
+// ==================== DATA: 7-DAY CURRICULUM (+ BONUS BANK) ====================
+const BASE_DAYS = [
+  {
+    day: 1,
+    title: "Risk, Validation & Clarity",
+    pdfFocus: "Mon • Level 1 Grammar + 60-Day Phase 1",
+    grammarRule: {
+      title: "Auxiliary Placement in WH-Questions",
+      formula: "WH-word + Auxiliary (do/does/did/is/can) + Subject + Base Verb?",
+      explanation: "Always place the helping verb before the subject when asking a question.",
+      bad: "Why you didn't tell me about the delay?",
+      good: "Why didn't you tell me about the delay?"
+    },
+    vocab: [
+      { word: "Collaborate", pos: "verb", ipa: "/kəˈlæbəreɪt/", stress: "kuh-LAB-uh-rate", meaning: "To work jointly with others on a task or project.", example: "Our dev and QA teams collaborate closely during every release.", bad: "Collaborated together", good: "Collaborated", remember: "CO (together) + LABOR (work) = work together." },
+      { word: "Mitigate", pos: "verb", ipa: "/ˈmɪtəɡeɪt/", stress: "MIT-uh-gate", meaning: "To reduce the severity, risk, or negative impact of something.", example: "Implementing a redundant firewall will mitigate the risk of an outage.", bad: "Mitigate from happening", good: "Mitigate the risk", remember: "MITIGATE ~ MILD — make a problem milder." },
+      { word: "Ambiguous", pos: "adj", ipa: "/æmˈbɪɡjuəs/", stress: "am-BIG-yoo-us", meaning: "Open to more than one meaning; unclear.", example: "The sprint user story is ambiguous, so let's clarify the acceptance criteria.", bad: "The story is ambiguity", good: "The story is ambiguous", remember: "AMBI (two ways) = could mean two different things." },
+      { word: "Constraint", pos: "noun", ipa: "/kənˈstreɪnt/", stress: "kuhn-STRAYNT", meaning: "A limitation, restriction, or boundary.", example: "Latency is our primary system constraint right now.", bad: "Constraint of time", good: "Time constraint", remember: "CON + STRAIN = a tight strain holding you back." },
+      { word: "Validate", pos: "verb", ipa: "/ˈvælədeɪt/", stress: "VAL-uh-date", meaning: "To check the accuracy, logic, or correctness of something.", example: "Always validate the payload prior to writing to the database.", bad: "Validate about it", good: "Validate the payload", remember: "VALID + DATE = prove something is valid today." },
+      { word: "Anomalous", pos: "adj", ipa: "/əˈnɑːmələs/", stress: "uh-NOM-uh-lus", meaning: "Deviating from what is standard, normal, or expected.", example: "Monitoring flagged an anomalous spike in traffic from an unknown IP.", bad: "Anomalous normal", good: "Anomalous spike", remember: "A + NORMAL = not normal, off the usual pattern." },
+      { word: "Leverage", pos: "verb", ipa: "/ˈlevərɪdʒ/", stress: "LEV-er-ij", meaning: "To use something to maximum advantage.", example: "We can leverage cloud-native services to cut infrastructure overhead.", bad: "Leverage on the tool", good: "Leverage the tool", remember: "LEVER = use a lever to multiply your effort." }
+    ],
+    whQuestions: [
+      { q: "What does risk mitigation mean in your current project?", a: "It means identifying blockers early and preparing a fallback plan before release." },
+      { q: "Why didn't the deployment pass validation yesterday?", a: "It failed validation because an environment variable was missing in staging." },
+      { q: "How do you collaborate with teammates when requirements are ambiguous?", a: "I schedule a quick 10-minute huddle to clarify edge cases and document decisions." },
+      { q: "Where can you leverage automation to save time this week?", a: "We can leverage automated smoke tests right after every pull request merge." }
+    ],
+    modalQuestions: [
+      { q: "Can you validate this config file before the standup?", a: "Yes, I can validate it in the next fifteen minutes." },
+      { q: "Could you please walk me through the time constraint?", a: "Certainly—the client needs UAT sign-off by Thursday evening." },
+      { q: "Can we mitigate all production risks before launch?", a: "Not every single one, but we can mitigate the high-impact risks." },
+      { q: "Could you share your screen to show the anomalous spike?", a: "Sure, let me share my monitoring dashboard right now." }
+    ],
+    shadowing: {
+      marked: "From my per-SPEC-tive, / we can MIT-i-gate this con-STRAINT ↘ / if we col-LAB-o-rate on the VAL-i-da-tion / be-FORE we put it off. ↘",
+      clean: "From my perspective, we can mitigate this constraint if we collaborate on the validation before we put it off."
+    },
+    challenge: "Speak 2–3 sentences about your workday using 2 words from today (collaborate, mitigate, ambiguous, constraint, validate, anomalous, leverage) and 1 polite modal question (Could you...?)."
+  },
+  {
+    day: 2,
+    title: "Troubleshooting & Prioritization",
+    pdfFocus: "Tue • 200+ Common Mistakes + 90-Day Flashcards",
+    grammarRule: {
+      title: "Base Verb After Did / Didn't",
+      formula: "Subject + didn't + Base Verb (V1) — NEVER Past Tense (V2)",
+      explanation: "Because 'did' already carries the past tense, the main verb stays in its simple base form.",
+      bad: "She didn't went to the architecture review.",
+      good: "She didn't go to the architecture review."
+    },
+    vocab: [
+      { word: "Bottleneck", pos: "noun", ipa: "/ˈbɒtlnek/", stress: "BOT-ul-nek", meaning: "A point of congestion that slows down an entire process.", example: "Manual QA sign-off has become our biggest deployment bottleneck.", bad: "Bottle necking issue", good: "Deployment bottleneck", remember: "Narrow NECK of a BOTTLE slows liquid pouring out." },
+      { word: "Escalate", pos: "verb", ipa: "/ˈeskəleɪt/", stress: "ES-kuh-late", meaning: "To raise an issue to a higher level of authority or urgency.", example: "If the vendor doesn't respond by noon, we'll escalate the ticket.", bad: "Escalate up the issue", good: "Escalate the issue", remember: "ESCALATOR = take an issue one floor higher." },
+      { word: "Feasible", pos: "adj", ipa: "/ˈfiːzəbl/", stress: "FEE-zuh-bul", meaning: "Possible and practical to do easily or conveniently.", example: "Migrating all 40 endpoints in two days isn't technically feasible.", bad: "Feasible to be done", good: "Technically feasible", remember: "FEASIBLE ~ EASY-ABLE = realistically doable." },
+      { word: "Redundant", pos: "adj", ipa: "/rɪˈdʌndənt/", stress: "ri-DUN-duhnt", meaning: "No longer needed (or duplicated as a backup in IT).", example: "Let's remove redundant logging statements to reduce noise.", bad: "More redundant", good: "Redundant", remember: "RE + DONE = done again unnecessarily (or as backup)." },
+      { word: "Streamline", pos: "verb", ipa: "/ˈstriːmlaɪn/", stress: "STREEM-line", meaning: "To make a system or process simpler and more efficient.", example: "The new CI pipeline streamlined our build process by 40 percent.", bad: "Streamline up", good: "Streamline the process", remember: "STREAM in a straight LINE = smooth, fast flow." },
+      { word: "Pragmatic", pos: "adj", ipa: "/præɡˈmætɪk/", stress: "prag-MAT-ik", meaning: "Dealing with problems practically rather than theoretically.", example: "Let's take a pragmatic approach and ship the MVP first.", bad: "Pragmatic way of think", good: "Pragmatic approach", remember: "PRAG ~ PRACTICAL = realistic and grounded." },
+      { word: "Reiterate", pos: "verb", ipa: "/riˈɪtəreɪt/", stress: "ree-IT-uh-rate", meaning: "To say something again clearly for emphasis.", example: "I'd like to reiterate that database backups must run before midnight.", bad: "Reiterate again", good: "Reiterate", remember: "RE (again) + ITERATE (repeat) — never add 'again'." }
+    ],
+    whQuestions: [
+      { q: "What is the main bottleneck in your workflow right now?", a: "Waiting for cross-team firewall approvals is our main bottleneck." },
+      { q: "When should you escalate a blocked ticket?", a: "I escalate it if it stays blocked for more than half a day without a response." },
+      { q: "How can we streamline our daily standup updates?", a: "We can keep updates under ninety seconds using Done, Doing, and Blockers." }
+    ],
+    modalQuestions: [
+      { q: "Should we escalate this outage to the infrastructure lead?", a: "Yes, we should escalate it immediately since customer traffic is affected." },
+      { q: "Could we take a more pragmatic approach for this sprint?", a: "Definitely—let's deliver the core feature first and polish later." },
+      { q: "Would it be feasible to run the migration over the weekend?", a: "Yes, Saturday night has the lowest traffic, so it's completely feasible." }
+    ],
+    shadowing: {
+      marked: "To STREAM-line the re-LEASE, / we should re-MOVE re-DUN-dant steps ↘ / and es-ca-LATE any BOT-tle-neck / be-FORE it blocks pro-DUC-tion. ↘",
+      clean: "To streamline the release, we should remove redundant steps and escalate any bottleneck before it blocks production."
+    },
+    challenge: "Describe a blocker you solved recently using 2 words from today (bottleneck, escalate, feasible, streamline, pragmatic) and one 'didn't + base verb' sentence."
+  },
+  {
+    day: 3,
+    title: "Alignment, Consensus & Negotiation",
+    pdfFocus: "Wed • 200+ Corporate Phrases + 60-Day Phase 2",
+    grammarRule: {
+      title: "Precision Comparatives & 'Much / Far'",
+      formula: "much / far / significantly + comparative adjective (faster, more reliable)",
+      explanation: "Never use 'more' before an -er adjective, and use 'much/far' (not 'very') to strengthen comparatives.",
+      bad: "The new cache is very faster and more better.",
+      good: "The new cache is significantly faster and much better."
+    },
+    vocab: [
+      { word: "Consensus", pos: "noun", ipa: "/kənˈsensəs/", stress: "kuhn-SEN-sus", meaning: "General agreement among a group.", example: "After a brief debate, the architects reached a consensus on the API design.", bad: "General consensus together", good: "Reached a consensus", remember: "CON (together) + SENSE = everyone senses/agrees together." },
+      { word: "Benchmark", pos: "noun/verb", ipa: "/ˈbentʃmɑːrk/", stress: "BENCH-mark", meaning: "A standard point of reference for measuring performance.", example: "We need to benchmark the query response time before and after indexing.", bad: "Make a benchmark of", good: "Benchmark the response time", remember: "A MARK carved on a BENCH to measure height against." },
+      { word: "Trade-off", pos: "noun", ipa: "/ˈtreɪd ɔːf/", stress: "TRAYD-off", meaning: "A balance achieved between two desirable but incompatible features.", example: "There is always a trade-off between speed and strict data consistency.", bad: "Trade-off against", good: "Trade-off between X and Y", remember: "TRADE one benefit OFF to gain another." },
+      { word: "Proactive", pos: "adj", ipa: "/ˌprəʊˈæktɪv/", stress: "pro-AK-tiv", meaning: "Acting in advance to prevent problems rather than reacting later.", example: "Being proactive about alert thresholds saved us from a weekend outage.", bad: "Proactively action", good: "Proactive approach", remember: "PRO (before) + ACTIVE = act before trouble arrives." },
+      { word: "Align", pos: "verb", ipa: "/əˈlaɪn/", stress: "uh-LINE", meaning: "To bring people, goals, or plans into agreement.", example: "Let's align with the product owner on scope before coding begins.", bad: "Align together with", good: "Align with", remember: "Put everyone in ONE LINE moving the same direction." },
+      { word: "Transparent", pos: "adj", ipa: "/trænsˈpærənt/", stress: "trans-PAIR-uhnt", meaning: "Open, honest, and easy to see through without hidden surprises.", example: "Stakeholders appreciate transparent timelines even when delays happen.", bad: "Transparently communication", good: "Transparent communication", remember: "TRANS (through) + PARENT (appear) = clear to see right through." },
+      { word: "Tentative", pos: "adj", ipa: "/ˈtentətɪv/", stress: "TEN-tuh-tiv", meaning: "Not certain or fixed; subject to change.", example: "Friday is our tentative go-live date pending security sign-off.", bad: "Tentative confirmed", good: "Tentative date", remember: "TENT = temporary shelter, not permanent brick." }
+    ],
+    whQuestions: [
+      { q: "How do you build consensus when two engineers disagree?", a: "I compare the trade-offs objectively using benchmark data instead of opinions." },
+      { q: "Why is transparent communication crucial during an incident?", a: "It builds trust and stops stakeholders from guessing what's happening." },
+      { q: "What is our tentative timeline for the next milestone?", a: "Our tentative target is next Wednesday, provided testing stays green." }
+    ],
+    modalQuestions: [
+      { q: "Could we align on the main trade-offs before finalizing the spec?", a: "Yes, let's review cost versus latency right now." },
+      { q: "Must we run a full benchmark before deploying this patch?", a: "Yes, we must benchmark it to confirm there's no memory regression." },
+      { q: "Ought we to be more proactive about updating the client?", a: "Definitely—sending a midday summary prevents escalation emails." }
+    ],
+    shadowing: {
+      marked: "To reach con-SEN-sus, / let's be trans-PAR-ent a-bout the TRADE-offs ↘ / and share a TEN-ta-tive plan / once we BENCH-mark the re-sults. ↘",
+      clean: "To reach consensus, let's be transparent about the trade-offs and share a tentative plan once we benchmark the results."
+    },
+    challenge: "Explain a technical trade-off you recently discussed using 'consensus', 'trade-off', or 'tentative' and one 'much/significantly + comparative' phrase."
+  },
+  {
+    day: 4,
+    title: "Conditionals & System Resilience",
+    pdfFocus: "Thu • Level 2 Grammar + 90-Day Flashcards",
+    grammarRule: {
+      title: "Second Conditional (Hypothetical Scenarios)",
+      formula: "If + Past Simple, Subject + would/could + Base Verb",
+      explanation: "Use Second Conditional for polite suggestions or unlikely/hypothetical situations at work.",
+      bad: "If we would automate this, we will save two hours.",
+      good: "If we automated this, we would save two hours."
+    },
+    vocab: [
+      { word: "Resilient", pos: "adj", ipa: "/rɪˈzɪljənt/", stress: "ri-ZIL-yuhnt", meaning: "Able to recover quickly from failures or difficult conditions.", example: "Multi-region failover makes the checkout service far more resilient.", bad: "Resilience system", good: "Resilient system", remember: "RE-SILIENT = bounces right back up like a spring." },
+      { word: "Concurrency", pos: "noun", ipa: "/kənˈkʌrənsi/", stress: "kuhn-KUR-uhn-see", meaning: "The ability to handle multiple tasks or requests at the same time.", example: "High concurrency exposed a race condition in the payment queue.", bad: "Concurrency happens", good: "High concurrency", remember: "CON (together) + CURRENT (running) = running at the same time." },
+      { word: "Idempotent", pos: "adj", ipa: "/ˌaɪdəmˈpəʊtənt/", stress: "eye-dem-POH-tuhnt", meaning: "Producing the same result even if executed multiple times.", example: "Making retry endpoints idempotent prevents duplicate customer charges.", bad: "Idempotency API", good: "Idempotent API", remember: "IDEM (same) + POTENT (power) = same effect every retry." },
+      { word: "Contingency", pos: "noun", ipa: "/kənˈtɪndʒənsi/", stress: "kuhn-TIN-juhn-see", meaning: "A backup plan prepared for an unexpected event.", example: "Always prepare a rollback contingency before touching production tables.", bad: "Contingency backup plan", good: "Contingency plan", remember: "CONTINGENT = Plan B if Plan A breaks." },
+      { word: "Granular", pos: "adj", ipa: "/ˈɡrænjʊlər/", stress: "GRAN-yoo-ler", meaning: "Detailed and broken down into very small parts.", example: "IAM policies should grant granular permissions instead of full admin access.", bad: "More granularly access", good: "Granular permissions", remember: "GRAINS of sand = fine-grained detail." },
+      { word: "Deprecated", pos: "adj", ipa: "/ˈdeprəkeɪtɪd/", stress: "DEP-ruh-kay-tid", meaning: "Outdated and discouraged from use; scheduled for removal.", example: "We need to migrate off the deprecated v1 authentication library.", bad: "Depreciated code", good: "Deprecated code", remember: "DEPRECATED = outdated tech (depreciated is for money/cars!)." },
+      { word: "Throughput", pos: "noun", ipa: "/ˈθruːpʊt/", stress: "THROO-put", meaning: "The amount of work or data processed in a given time.", example: "Batching messages doubled our queue throughput without adding servers.", bad: "Through output", good: "Throughput", remember: "How much data gets PUT THROUGH per second." }
+    ],
+    whQuestions: [
+      { q: "What contingency plan do we have if the deployment fails?", a: "We can roll back to the previous container image in under two minutes." },
+      { q: "Why should payment APIs be idempotent?", a: "So network retries never accidentally charge a user twice." },
+      { q: "How granular should our access controls be?", a: "We follow least-privilege, granting only the exact permissions a service needs." }
+    ],
+    modalQuestions: [
+      { q: "Would the system stay resilient if one availability zone went down?", a: "Yes, traffic would automatically fail over to the second zone." },
+      { q: "Could we replace the deprecated SDK during this quarter?", a: "Yes, if we allocate three story points next sprint, we could complete it." },
+      { q: "Might higher concurrency lower our throughput?", a: "It might if database connection pooling isn't tuned properly." }
+    ],
+    shadowing: {
+      marked: "If we built a con-TIN-gen-cy plan ↗ / and replaced the DEP-re-ca-ted lib-ra-ry, / our THROUGH-put would stay re-SIL-ient / un-der high con-CUR-ren-cy. ↘",
+      clean: "If we built a contingency plan and replaced the deprecated library, our throughput would stay resilient under high concurrency."
+    },
+    challenge: "Use a Second Conditional sentence ('If we..., we would...') plus 2 words from today (resilient, contingency, granular, deprecated, throughput)."
+  },
+  {
+    day: 5,
+    title: "Diplomatic Meetings & Executive Presence",
+    pdfFocus: "Fri • Professional Communication Book + 60-Day Mastery",
+    grammarRule: {
+      title: "Polite Disagreement & Softening Requests",
+      formula: "I see your point, however... / Would you mind + Verb-ing?",
+      explanation: "Softening disagreement keeps meetings collaborative instead of defensive. After 'Would you mind', always use the -ing form.",
+      bad: "You are wrong. Would you mind to send the logs?",
+      good: "I see where you're coming from, however I have a concern. Would you mind sending the logs?"
+    },
+    vocab: [
+      { word: "Articulate", pos: "verb/adj", ipa: "/ɑːrˈtɪkjʊleɪt/", stress: "ar-TIK-yoo-layt", meaning: "To express an idea clearly and effectively.", example: "She articulated the business impact of the bug in two crisp sentences.", bad: "Articulate out", good: "Articulate clearly", remember: "ART + CLEAR = express ideas like clear art." },
+      { word: "Concise", pos: "adj", ipa: "/kənˈsaɪs/", stress: "kuhn-SYSE", meaning: "Giving a lot of information clearly in very few words.", example: "Executive summaries should be concise and action-oriented.", bad: "Short and concise brief", good: "Concise", remember: "CON + SCISSORS = cut away extra fluff." },
+      { word: "Rapport", pos: "noun", ipa: "/ræˈpɔːr/", stress: "ra-POR (silent t!)", meaning: "A warm, trusting, harmonious working relationship.", example: "Taking two minutes for small talk builds strong rapport with remote clients.", bad: "Pronouncing the 't' in rapport", good: "ra-POR (silent t)", remember: "French-style silent T — sounds like 'ra-POUR' warmth." },
+      { word: "Nuance", pos: "noun", ipa: "/ˈnjuːɑːns/", stress: "NYOO-ahns", meaning: "A subtle difference in meaning, tone, or detail.", example: "Email sometimes misses the nuance that a quick voice call catches.", bad: "Small little nuance", good: "Subtle nuance", remember: "NEW + GLANCE = notice subtle details at a closer glance." },
+      { word: "Defer", pos: "verb", ipa: "/dɪˈfɜːr/", stress: "di-FUR", meaning: "To postpone an item, or yield to someone else's expertise.", example: "Let's defer the UI polish to phase two so we hit the launch date.", bad: "Defer back", good: "Defer to phase two / Defer to your judgment", remember: "DE-FER = push FURTHER down the calendar." },
+      { word: "Candid", pos: "adj", ipa: "/ˈkændɪd/", stress: "KAN-did", meaning: "Truthful, direct, and straightforward without being rude.", example: "I appreciate your candid feedback during the retrospective.", bad: "Candidly honest true", good: "Candid feedback", remember: "CANDID camera = real, unfiltered honesty." },
+      { word: "Facilitate", pos: "verb", ipa: "/fəˈsɪlɪteɪt/", stress: "fuh-SIL-uh-tate", meaning: "To make a meeting or process run smoothly and easily.", example: "I will facilitate tomorrow's sprint planning so we stay on track.", bad: "Facilitate about", good: "Facilitate the session", remember: "FACILE (easy) = make things flow easily." }
+    ],
+    whQuestions: [
+      { q: "How do you keep your status updates concise?", a: "I lead with the headline status, mention one key risk, and state the next step." },
+      { q: "When is it wise to defer a discussion during a meeting?", a: "When a deep-dive topic only involves two people and starts derailing the agenda." },
+      { q: "Why does rapport matter in distributed teams?", a: "Strong rapport makes candid feedback feel supportive instead of personal." }
+    ],
+    modalQuestions: [
+      { q: "Would you mind facilitating the retro while I take notes?", a: "Not at all—I'd be happy to facilitate it." },
+      { q: "Could I jump in for a second to add one quick nuance?", a: "Of course, please go ahead." },
+      { q: "Should we defer that feature request to next quarter?", a: "Yes, deferring it keeps our current commitment realistic." }
+    ],
+    shadowing: {
+      marked: "To fa-CIL-i-tate a con-CISE meet-ing, / I ap-PRE-ci-ate your CAN-did feed-back ↘ / and I'll ar-TIC-u-late the NU-ance / be-FORE we de-FER the to-pic. ↘",
+      clean: "To facilitate a concise meeting, I appreciate your candid feedback and I'll articulate the nuance before we defer the topic."
+    },
+    challenge: "Practice politely disagreeing with a tight deadline using 'concise', 'candid', or 'defer' and one 'Would you mind + -ing?' question."
+  },
+  {
+    day: 6,
+    title: "Structured Thinking & Presentations",
+    pdfFocus: "Sat • FRAMEWORK.pdf (PREP, STAR, Rule of 3)",
+    grammarRule: {
+      title: "Active Voice vs. Passive Voice in Presentations",
+      formula: "Active: Subject + Action Verb + Object (stronger & clearer for ownership)",
+      explanation: "Use Active Voice to show ownership in interviews and demos; reserve Passive Voice when the process matters more than the person.",
+      bad: "The outage was fixed by me after logs were checked by the team.",
+      good: "I resolved the outage after the team pinpointed the error in the logs."
+    },
+    vocab: [
+      { word: "Pivotal", pos: "adj", ipa: "/ˈpɪvətl/", stress: "PIV-uh-tul", meaning: "Of crucial importance to the success of something.", example: "Automated regression tests played a pivotal role in our zero-defect release.", bad: "Very pivotal", good: "Pivotal role", remember: "PIVOT point = the center everything turns on." },
+      { word: "Cohesive", pos: "adj", ipa: "/kəʊˈhiːsɪv/", stress: "ko-HEE-siv", meaning: "Well-integrated and forming a united whole.", example: "The Pyramid Principle turns scattered notes into a cohesive story.", bad: "Cohesively story", good: "Cohesive story", remember: "CO + ADHESIVE (glue) = ideas stick together cleanly." },
+      { word: "Substantiate", pos: "verb", ipa: "/səbˈstænʃieɪt/", stress: "sub-STAN-shee-ayt", meaning: "To provide solid evidence to prove a claim.", example: "Always substantiate performance claims with real latency metrics.", bad: "Substantiate proof", good: "Substantiate the claim", remember: "SUBSTANCE = back up words with real substance/data." },
+      { word: "Synthesize", pos: "verb", ipa: "/ˈsɪnθəsaɪz/", stress: "SIN-thuh-syze", meaning: "To combine multiple sources into one clear takeaway.", example: "Let me synthesize three hours of customer interviews into three bullets.", bad: "Synthesize together", good: "Synthesize the findings", remember: "SYN (together) + THESIS = blend ideas into one clear point." },
+      { word: "Trajectory", pos: "noun", ipa: "/trəˈdʒektəri/", stress: "truh-JEK-tuh-ree", meaning: "The path or direction of progress over time.", example: "Our sprint velocity shows a steady upward trajectory this quarter.", bad: "Trajectory path way", good: "Upward trajectory", remember: "PROJECTILE path = the curve where things are heading." },
+      { word: "Compelling", pos: "adj", ipa: "/kəmˈpelɪŋ/", stress: "kuhm-PEL-ing", meaning: "Convincing, engaging, and hard to ignore.", example: "She made a compelling case for upgrading our cloud database tier.", bad: "Very compelling strong", good: "Compelling case", remember: "COMPEL = pulls listeners right in." },
+      { word: "Cadence", pos: "noun", ipa: "/ˈkeɪdəns/", stress: "KAY-duhns", meaning: "A regular rhythm or recurring schedule.", example: "We hold a weekly demo cadence every Friday at 4 PM.", bad: "Cadence timing schedule", good: "Weekly cadence", remember: "Musical CADENCE = steady beat or rhythm." }
+    ],
+    whQuestions: [
+      { q: "How do you substantiate a proposal to senior leadership?", a: "I pair a clear recommendation with before-and-after metrics and cost impact." },
+      { q: "What cadence works best for stakeholder demos?", a: "A bi-weekly cadence gives enough progress to show without long gaps." },
+      { q: "Why is a cohesive structure better than sharing raw details?", a: "Executives grasp the conclusion first and only dive into details they need." }
+    ],
+    modalQuestions: [
+      { q: "Could you synthesize those logs into a two-line root cause?", a: "Sure—memory spiked due to an unclosed stream, and restarting cleared it." },
+      { q: "Can we build a compelling demo before Thursday's review?", a: "Yes, if we focus on the top three user journeys, it'll be compelling." },
+      { q: "Should we change our release cadence from monthly to bi-weekly?", a: "Yes, smaller frequent releases lower risk and speed up feedback." }
+    ],
+    shadowing: {
+      marked: "To make a com-PEL-ling case, / SYN-the-size the da-ta in-to a co-HE-sive sto-ry ↘ / and sub-STAN-ti-ate your PIV-o-tal points / with a clear tra-JEC-to-ry. ↘",
+      clean: "To make a compelling case, synthesize the data into a cohesive story and substantiate your pivotal points with a clear trajectory."
+    },
+    challenge: "Give a 30-second PREP answer (Point, Reason, Example, Point) on why automated testing is pivotal, using 2 words from today."
+  },
+  {
+    day: 7,
+    title: "Weekly Review, Ownership & Mastery",
+    pdfFocus: "Sun • Weekly Recap + Roleplay + Mistake Audit",
+    grammarRule: {
+      title: "Should Have / Could Have / Would Have (Past Reflections)",
+      formula: "Subject + should/could/would + have + Past Participle (V3)",
+      explanation: "Essential for sprint retrospectives and post-mortems without sounding blunt.",
+      bad: "We should have test it before deploy.",
+      good: "We should have tested it before deploying."
+    },
+    vocab: [
+      { word: "Accountable", pos: "adj", ipa: "/əˈkaʊntəbl/", stress: "uh-KOWN-tuh-bul", meaning: "Taking clear responsibility for outcomes and actions.", example: "Assigning one owner ensures someone is accountable for every action item.", bad: "Accountable of the task", good: "Accountable for the task", remember: "ACCOUNT-ABLE = ready to give an honest account." },
+      { word: "Retrospective", pos: "noun", ipa: "/ˌretrəˈspektɪv/", stress: "ret-ruh-SPEK-tiv", meaning: "A review looking back at what went well and what to improve.", example: "During our retrospective, we agreed to automate staging checks.", bad: "Back retrospective", good: "Sprint retrospective", remember: "RETRO (back) + SPECT (look) = look back to improve." },
+      { word: "Remediation", pos: "noun", ipa: "/rɪˌmiːdiˈeɪʃn/", stress: "ri-mee-dee-AY-shun", meaning: "The action of fixing or reversing a problem or defect.", example: "Our security remediation plan closes all critical CVEs by Tuesday.", bad: "Remediation fixing", good: "Remediation plan", remember: "REMEDY = medicine that cures a bug or issue." },
+      { word: "Scalable", pos: "adj", ipa: "/ˈskeɪləbl/", stress: "SKAY-luh-bul", meaning: "Capable of growing smoothly to handle larger workloads.", example: "Stateless microservices give us a far more scalable architecture.", bad: "Scale-ability design", good: "Scalable design", remember: "SCALE up cleanly without breaking." },
+      { word: "Momentum", pos: "noun", ipa: "/məʊˈmentəm/", stress: "moh-MEN-tum", meaning: "The strength or speed gained by ongoing progress.", example: "Shipping a quick win on Monday keeps team momentum high all week.", bad: "High speed momentum", good: "Strong momentum", remember: "MOVING forward with unstoppable energy." },
+      { word: "Deliberate", pos: "adj", ipa: "/dɪˈlɪbərət/", stress: "di-LIB-uh-rit", meaning: "Done consciously, carefully, and intentionally.", example: "Daily deliberate practice builds fluency much faster than passive reading.", bad: "Deliberately careful", good: "Deliberate practice", remember: "DE-LIBERATE = chosen on purpose with care." },
+      { word: "Culminate", pos: "verb", ipa: "/ˈkʌlmɪneɪt/", stress: "KUL-muh-nayt", meaning: "To reach the highest point or final result of a process.", example: "Six weeks of engineering culminated in a flawless production launch.", bad: "Culminate into end", good: "Culminated in", remember: "CLIMAX = reach the peak finale." }
+    ],
+    whQuestions: [
+      { q: "What is one win from this week that built strong momentum?", a: "Practicing out loud for thirty minutes every day boosted my speaking confidence." },
+      { q: "How do you keep a retrospective constructive?", a: "Focus on process improvements and remediation steps rather than blaming individuals." },
+      { q: "Why does deliberate practice beat passive reading?", a: "Speaking aloud trains muscle memory and real-time word recall." }
+    ],
+    modalQuestions: [
+      { q: "What could we have done differently during the last release?", a: "We could have run a load test twenty-four hours earlier." },
+      { q: "Should we document the remediation steps in our wiki?", a: "Yes, documenting them makes future troubleshooting much faster." },
+      { q: "Would a more scalable caching layer fix the spike?", a: "Yes, Redis caching would absorb repeat reads effortlessly." }
+    ],
+    shadowing: {
+      marked: "During our ret-ro-SPEC-tive, / we stayed ac-COUNT-a-ble for re-me-di-A-tion ↘ / so our de-LIB-er-ate prac-tice / keeps our mo-MEN-tum SCAL-a-ble. ↘",
+      clean: "During our retrospective, we stayed accountable for remediation so our deliberate practice keeps our momentum scalable."
+    },
+    challenge: "Wrap up your week! Share 3 sentences using one 'should have / could have' reflection and 2 words from Days 1–7."
+  }
+];
+
+const BONUS_AI_POOL = [
+  {
+    title: "Architecture & Cloud Fluency",
+    pdfFocus: "Bonus • Cloud & Leadership Mastery",
+    grammarRule: {
+      title: "Despite vs. Although (Contrast Connectors)",
+      formula: "Despite + Noun/-ing  |  Although + Subject + Verb",
+      explanation: "Never write 'Despite of' or follow 'Despite' with a full clause.",
+      bad: "Despite of the server crashed, we met the SLA.",
+      good: "Despite the server crash, we met the SLA. / Although the server crashed, we met the SLA."
+    },
+    vocab: [
+      { word: "Orchestrate", pos: "verb", ipa: "/ˈɔːrkɪstreɪt/", stress: "OR-ki-strayt", meaning: "To coordinate complex moving parts into a smooth workflow.", example: "Kubernetes orchestrates container scaling automatically during peak sales.", bad: "Orchestrate together", good: "Orchestrate the rollout", remember: "ORCHESTRA conductor coordinating every instrument." },
+      { word: "Provision", pos: "verb", ipa: "/prəˈvɪʒn/", stress: "pruh-VIZH-uhn", meaning: "To set up and supply IT infrastructure or resources.", example: "We use Terraform to provision VPCs and IAM roles consistently.", bad: "Provision out", good: "Provision infrastructure", remember: "PROVIDE + VISION = prepare resources ahead of time." },
+      { word: "Observability", pos: "noun", ipa: "/əbˌzɜːrvəˈbɪləti/", stress: "ub-zur-vuh-BIL-uh-tee", meaning: "How well you can understand a system's internal state from logs, metrics, and traces.", example: "Better observability cut our mean time to resolution in half.", bad: "Observe-ability", good: "Observability", remember: "Ability to OBSERVE everything happening inside." },
+      { word: "Decouple", pos: "verb", ipa: "/diːˈkʌpl/", stress: "dee-KUP-ul", meaning: "To separate tightly linked components so they can evolve independently.", example: "Using an event bus helped decouple billing from order creation.", bad: "Decouple apart", good: "Decouple services", remember: "UN-COUPLE train cars so each runs freely." },
+      { word: "Governance", pos: "noun", ipa: "/ˈɡʌvərnəns/", stress: "GUV-er-nuhns", meaning: "The rules, policies, and controls guiding how systems are managed.", example: "AWS Organizations enforces cloud governance across every account.", bad: "Governancing rules", good: "Cloud governance", remember: "GOVERN = guardrails that keep everything compliant." },
+      { word: "Ephemeral", pos: "adj", ipa: "/ɪˈfemərəl/", stress: "ih-FEM-er-ul", meaning: "Lasting for a very short time; temporary.", example: "Spin up ephemeral preview environments for every pull request.", bad: "Very ephemeral temporary", good: "Ephemeral environment", remember: "Like a butterfly — here for a brief moment, then gone." },
+      { word: "Deterministic", pos: "adj", ipa: "/dɪˌtɜːrmɪˈnɪstɪk/", stress: "di-tur-muh-NIS-tik", meaning: "Always producing the exact same output for a given input.", example: "Infrastructure as code makes deployments predictable and deterministic.", bad: "Determinism build", good: "Deterministic build", remember: "DETERMINED result = zero random surprises." }
+    ],
+    whQuestions: [
+      { q: "Why is it important to decouple core services?", a: "Decoupling ensures a failure in one service doesn't cascade across the platform." },
+      { q: "How does Terraform make infrastructure provisioning deterministic?", a: "Declarative templates recreate the exact same state across dev, QA, and prod." }
+    ],
+    modalQuestions: [
+      { q: "Could we improve observability before the holiday traffic spike?", a: "Yes, adding structured trace IDs will let us pinpoint slow calls instantly." },
+      { q: "Should we spin up ephemeral environments for QA testing?", a: "Definitely—it avoids environment conflicts and saves idle cloud spend." }
+    ],
+    shadowing: {
+      marked: "De-SPITE tight gov-er-nance, / we can or-ches-TRATE de-COUP-led ser-vi-ces ↘ / and pro-VI-sion de-ter-mi-NIS-tic stacks / with strong ob-ser-va-BIL-i-ty. ↘",
+      clean: "Despite tight governance, we can orchestrate decoupled services and provision deterministic stacks with strong observability."
+    },
+    challenge: "Describe how you automate or monitor a system using 'provision', 'decouple', or 'observability' plus one 'Despite' sentence."
+  }
+];
+
+// ==================== DATA: STOP SAYING VERY ====================
+const NO_VERY_LIST = [
+  { weak: "very important", strong: "crucial / pivotal", ex: "Clear error logs are crucial during an outage." },
+  { weak: "very clear", strong: "crystal-clear / explicit", ex: "Please write explicit acceptance criteria." },
+  { weak: "very fast", strong: "rapid / expeditious", ex: "The caching layer delivered rapid response times." },
+  { weak: "very slow", strong: "sluggish", ex: "Queries became sluggish after the index expired." },
+  { weak: "very big", strong: "substantial / massive", ex: "We saw a substantial drop in latency." },
+  { weak: "very small", strong: "negligible / minimal", ex: "The memory overhead is negligible." },
+  { weak: "very tired", strong: "exhausted / drained", ex: "The on-call team was exhausted after the migration." },
+  { weak: "very sure", strong: "certain / confident", ex: "I'm confident the hotfix resolves the race condition." },
+  { weak: "very difficult", strong: "challenging / arduous", ex: "Zero-downtime database upgrades are challenging." },
+  { weak: "very useful", strong: "invaluable", ex: "Your troubleshooting guide was invaluable." },
+  { weak: "very busy", strong: "swamped / packed", ex: "My calendar is swamped until 4 PM." },
+  { weak: "very detailed", strong: "meticulous / thorough", ex: "Thank you for such a thorough code review." },
+  { weak: "very confused", strong: "perplexed / unclear", ex: "New hires felt perplexed by the legacy naming." },
+  { weak: "very urgent", strong: "critical / time-sensitive", ex: "This security patch is time-sensitive." },
+  { weak: "very risky", strong: "precarious / high-stakes", ex: "Deploying without tests is a high-stakes move." },
+  { weak: "very simple", strong: "straightforward", ex: "The rollback steps are completely straightforward." }
+];
+
+// ==================== DATA: 37 SLANG, CORPORATE, PHRASAL & IDIOMS ====================
+const SLANG_ITEMS = [
+  // Modern Slang (10)
+  { cat: "slang", tone: "Casual", phrase: "No worries", meaning: "It's totally fine / don't stress about it.", ex: "Two minutes late? No worries, we just started." },
+  { cat: "slang", tone: "Casual", phrase: "Heads up", meaning: "A quick advance warning or notice.", ex: "Just a heads up, staging restarts at 6 PM." },
+  { cat: "slang", tone: "Casual", phrase: "My bad", meaning: "Friendly way to own a small mistake.", ex: "My bad, I forgot to attach the log file." },
+  { cat: "slang", tone: "Casual", phrase: "Fair enough", meaning: "That makes sense; I accept your point.", ex: "Fair enough—let's keep the simpler design for now." },
+  { cat: "slang", tone: "Casual", phrase: "Sounds good", meaning: "Agreed; works for me.", ex: "Meeting at 3 PM? Sounds good, see you then." },
+  { cat: "slang", tone: "Casual", phrase: "On it", meaning: "I am taking care of this right now.", ex: "Can you check the alert? — On it!" },
+  { cat: "slang", tone: "Casual", phrase: "Swamped", meaning: "Extremely busy with work.", ex: "I'm swamped this morning, can we chat after lunch?" },
+  { cat: "slang", tone: "Casual", phrase: "Spot on", meaning: "100% accurate or right on target.", ex: "Your root-cause analysis was spot on." },
+  { cat: "slang", tone: "Casual", phrase: "Nailed it", meaning: "Did something brilliantly.", ex: "You nailed the client demo today!" },
+  { cat: "slang", tone: "Casual", phrase: "Keep me in the loop", meaning: "Keep me updated on progress.", ex: "Please keep me in the loop once QA signs off." },
+
+  // Corporate Casual (9)
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "Circle back", meaning: "Return to a topic later.", ex: "Let's circle back on pricing after the tech review." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "Touch base", meaning: "Have a brief check-in.", ex: "Let's touch base for five minutes before the demo." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "Take this offline", meaning: "Discuss a detailed point separately after the meeting.", ex: "Let's take the schema debate offline to save time." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "Bandwidth", meaning: "Available time or mental capacity.", ex: "I don't have the bandwidth for another ticket this sprint." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "Move the needle", meaning: "Make a noticeable, measurable impact.", ex: "Caching static assets will really move the needle on load time." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "From my perspective", meaning: "Polite way to share your opinion.", ex: "From my perspective, a phased rollout is safer." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "I'll keep you posted", meaning: "I will update you as soon as there is news.", ex: "Once the pipeline finishes, I'll keep you posted." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "Low-hanging fruit", meaning: "Easy wins with quick impact.", ex: "Fixing broken image compression is low-hanging fruit." },
+  { cat: "corporate", tone: "Formal-Friendly", phrase: "On the same page", meaning: "Shared understanding among everyone.", ex: "Let's recap action items so we're all on the same page." },
+
+  // Phrasal Verbs (9)
+  { cat: "phrasal", tone: "Neutral", phrase: "Put off (put it off)", meaning: "Postpone or delay doing something.", ex: "Let's not put off the security patch until Friday." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Run into", meaning: "Encounter an unexpected problem.", ex: "We ran into an IAM permission error in staging." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Follow up", meaning: "Check back on an earlier email or task.", ex: "I'll follow up with the vendor tomorrow morning." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Figure out", meaning: "Solve or understand something tricky.", ex: "It took an hour to figure out why the webhook timed out." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Roll out", meaning: "Launch or deploy gradually.", ex: "We're rolling out the new dashboard to 10% of users first." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Wrap up", meaning: "Finish or conclude a meeting/task.", ex: "Let's wrap up with a quick review of next steps." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Iron out", meaning: "Resolve small remaining glitches.", ex: "We just need to iron out two CSS bugs before launch." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Bring up", meaning: "Mention or introduce a topic.", ex: "Glad you brought up database backups during planning." },
+  { cat: "phrasal", tone: "Neutral", phrase: "Cut back on", meaning: "Reduce usage or spending.", ex: "Autoscaling helped us cut back on idle EC2 costs." },
+
+  // Idioms (9)
+  { cat: "idiom", tone: "Work Idiom", phrase: "Get the ball rolling", meaning: "Start a process or meeting.", ex: "Let's get the ball rolling on today's sprint review." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Go the extra mile", meaning: "Put in extra effort beyond expectations.", ex: "She went the extra mile to write clear runbooks." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Get the green light", meaning: "Receive official approval to proceed.", ex: "We got the green light from security to deploy." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Call it a day", meaning: "Stop working for the day.", ex: "The build is green—let's call it a day!" },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Back to the drawing board", meaning: "Start planning again from scratch.", ex: "The prototype failed load testing, so it's back to the drawing board." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Cut corners", meaning: "Do something cheaply or carelessly to save time.", ex: "Never cut corners on input validation." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Think outside the box", meaning: "Find a creative, unconventional solution.", ex: "Thinking outside the box saved us three weeks of dev work." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Hit the ground running", meaning: "Start a new role or project with immediate energy.", ex: "Good onboarding docs help new devs hit the ground running." },
+  { cat: "idiom", tone: "Work Idiom", phrase: "Face the music", meaning: "Accept the unpleasant consequences honestly.", ex: "Instead of hiding the bug, we owned it and faced the music." }
+];
+
+// ==================== DATA: CONNECTING LINK WORDS & DRILL ====================
+const LINK_CATEGORIES = [
+  { cat: "Contrast (But / Yet)", words: "However, Nevertheless, Whereas, Although, Even though, On the other hand, Despite", ex: "Latency dropped; however, memory usage rose slightly." },
+  { cat: "Cause & Effect (So)", words: "Therefore, Consequently, As a result, Due to, Because of, Hence", ex: "The token expired; consequently, the API returned 401." },
+  { cat: "Addition (And)", words: "Furthermore, Moreover, In addition, Besides, Not only... but also", ex: "It improves speed; furthermore, it cuts cloud spend by 20%." },
+  { cat: "Sequencing & Structure", words: "First of all, Subsequently, Meanwhile, In the meantime, Eventually, Finally", ex: "First, validate the schema; meanwhile, I'll check the logs." },
+  { cat: "Clarifying & Concluding", words: "In other words, Specifically, For instance, In short, Ultimately, Overall", ex: "Specifically, the timeout occurs only on payloads over 5 MB." }
+];
+
+const LINK_DRILLS = [
+  { sent: "The tests passed locally; ______, the build failed in staging.", opts: ["however", "therefore", "moreover"], ans: "however", why: "Shows contrast between local success and staging failure." },
+  { sent: "______ the tight deadline, the team delivered every core feature.", opts: ["Although", "Despite", "However"], ans: "Despite", why: "'Despite' is followed by a noun phrase ('the tight deadline')." },
+  { sent: "The certificate expired at midnight; ______, users saw a security warning.", opts: ["consequently", "whereas", "meanwhile"], ans: "consequently", why: "Shows direct cause and effect." },
+  { sent: "Automated tests catch bugs early; ______, they give developers confidence to refactor.", opts: ["nevertheless", "furthermore", "despite"], ans: "furthermore", why: "Adds a second supporting benefit." },
+  { sent: "______ I understand the urgency, skipping QA could cause a production outage.", opts: ["Despite", "Although", "Therefore"], ans: "Although", why: "'Although' introduces a full subject + verb clause ('I understand...')." },
+  { sent: "You update the Terraform config; ______, I'll verify the IAM policy.", opts: ["meanwhile", "hence", "although"], ans: "meanwhile", why: "Shows two actions happening at the same time." }
+];
+
+// ==================== DATA: TOP 10 MISTAKE FIXES ====================
+const TOP_MISTAKES = [
+  { bad: "I am agree with your suggestion.", good: "I agree with your suggestion.", why: "'Agree' is already a verb—no 'am/is' needed." },
+  { bad: "He do not attend the Friday sync.", good: "He does not attend the Friday sync.", why: "Use 'does' for he/she/it." },
+  { bad: "She didn't went to the client call.", good: "She didn't go to the client call.", why: "Always use base verb (V1) after 'didn't'." },
+  { bad: "Why you didn't share the update?", good: "Why didn't you share the update?", why: "Put the auxiliary verb before the subject in WH-questions." },
+  { bad: "Please revert back to me ASAP.", good: "Please get back to me / reply soon.", why: "'Revert' means return to an earlier state, and never add 'back'." },
+  { bad: "Let's discuss about the architecture.", good: "Let's discuss the architecture.", why: "'Discuss' takes a direct object—no 'about'." },
+  { bad: "I am working here since 2024.", good: "I have been working here since 2024.", why: "Use Present Perfect Continuous with 'since/for'." },
+  { bad: "One of my teammate is on leave.", good: "One of my teammates is on leave.", why: "'One of' is always followed by a plural noun." },
+  { bad: "Could you explain me this error?", good: "Could you explain this error to me?", why: "Structure is 'explain [something] to [someone]'." },
+  { bad: "We will prepone the standup to 9 AM.", good: "We will move the standup up to 9 AM.", why: "'Move up / bring forward' is understood globally." }
+];
+
+// ==================== DATA: ALL 12 TENSES ====================
+const ALL_TENSES = [
+  { name: "Present Simple", formula: "S + V1(s/es)", signal: "Routine / fact", ex: "I validate the error logs every morning before standup.", daily8: true },
+  { name: "Present Continuous", formula: "S + am/is/are + V-ing", signal: "Happening right now", ex: "Right now, I am collaborating with QA on the hotfix.", daily8: true },
+  { name: "Present Perfect", formula: "S + have/has + V3", signal: "Past action linked to now", ex: "We have mitigated the main security risk already.", daily8: true },
+  { name: "Present Perfect Continuous", formula: "S + have/has been + V-ing", signal: "Started earlier, still ongoing", ex: "She has been investigating that anomalous spike for two hours.", daily8: true },
+  { name: "Past Simple", formula: "S + V2", signal: "Finished past event", ex: "I ran into a time constraint during yesterday's sprint.", daily8: true },
+  { name: "Past Continuous", formula: "S + was/were + V-ing", signal: "In progress in the past", ex: "We were reviewing the ambiguous ticket when the alert fired.", daily8: true },
+  { name: "Past Perfect", formula: "S + had + V3", signal: "Before another past event", ex: "We had already backed up the database before the upgrade started.", daily8: false },
+  { name: "Past Perfect Continuous", formula: "S + had been + V-ing", signal: "Duration before a past point", ex: "The server had been running smoothly for months before the spike.", daily8: false },
+  { name: "Future Simple", formula: "S + will + V1", signal: "Plan / promise / decision", ex: "I will keep you posted as soon as the build passes.", daily8: true },
+  { name: "Future Continuous", formula: "S + will be + V-ing", signal: "In progress at a future time", ex: "This time tomorrow, we will be deploying the release to production.", daily8: false },
+  { name: "Future Perfect", formula: "S + will have + V3", signal: "Done before a future deadline", ex: "By Friday evening, we will have leveraged the new cloud template.", daily8: true },
+  { name: "Future Perfect Continuous", formula: "S + will have been + V-ing", signal: "Duration up to a future point", ex: "By July, I will have been leading this module for a full year.", daily8: false }
+];
+
+// ==================== DATA: 12-QUESTION INTERACTIVE QUIZ ====================
+const QUIZ_QUESTIONS = [
+  { q: "Choose the correct WH-question:", opts: ["Why you didn't join the call?", "Why didn't you join the call?", "Why didn't you joined the call?"], ans: 1, exp: "Auxiliary 'didn't' comes before subject 'you', followed by base verb 'join'." },
+  { q: "Which sentence is grammatically natural?", opts: ["I am agree with the proposal.", "I agreeing with the proposal.", "I agree with the proposal."], ans: 2, exp: "'Agree' is a main verb and never takes 'am'." },
+  { q: "Pick the cleanest upgrade for 'very important':", opts: ["crucial", "more importantest", "very crucial"], ans: 0, exp: "'Crucial' replaces 'very important' without needing 'very'." },
+  { q: "Which sentence uses 'put off' with a pronoun correctly?", opts: ["Don't put off it.", "Don't put it off.", "Don't putting off it."], ans: 1, exp: "Pronouns like 'it/them' always go in the middle of separable phrasal verbs." },
+  { q: "Fill the blank: '______ the heavy traffic, the API stayed responsive.'", opts: ["Although", "Despite", "However"], ans: 1, exp: "'Despite' connects to a noun phrase ('the heavy traffic')." },
+  { q: "Choose the correct Present Perfect Continuous sentence:", opts: ["I am working on AEM since 2022.", "I have been working on AEM since 2022.", "I worked on AEM since 2022."], ans: 1, exp: "Ongoing duration starting in the past uses 'have/has been + -ing'." },
+  { q: "Which request sounds most diplomatic to a senior stakeholder?", opts: ["Send me the metrics now.", "Could you please share the metrics by 3 PM?", "Why didn't you send metrics?"], ans: 1, exp: "'Could you please...' softens requests professionally." },
+  { q: "Fix the common mistake: 'Let's discuss about the timeline.'", opts: ["Let's discuss the timeline.", "Let's discuss on the timeline.", "Let's discussing the timeline."], ans: 0, exp: "'Discuss' is transitive and never uses 'about'." },
+  { q: "Which word means 'to reduce the severity or risk of something'?", opts: ["Escalate", "Mitigate", "Defer"], ans: 1, exp: "'Mitigate' means to make a risk milder or less severe." },
+  { q: "Choose the correct Second Conditional sentence:", opts: ["If we automated QA, we would ship faster.", "If we would automate QA, we ship faster.", "If we automate QA, we would shipped faster."], ans: 0, exp: "Second Conditional: If + Past Simple, subject + would + Base Verb." },
+  { q: "Spot the right phrase for a sprint retrospective:", opts: ["We should have test the backup.", "We should have tested the backup.", "We should tested the backup."], ans: 1, exp: "Past modal reflection uses 'should have + Past Participle (V3)'." },
+  { q: "What does 'take this offline' mean in a meeting?", opts: ["Disconnect from Wi-Fi", "Discuss a detailed sub-topic separately afterward", "Cancel the project"], ans: 1, exp: "It politely parks a side-debate so the main meeting stays on track." }
+];
+
+// ==================== DATA: SPEAKING FRAMEWORKS & ROLEPLAYS ====================
+const FRAMEWORKS = [
+  {
+    name: "PREP (Opinions & Quick Answers)",
+    steps: ["P — Point: State your main answer in 1 crisp sentence.", "R — Reason: Give the key reason why.", "E — Example: Share 1 concrete work example.", "P — Point: Restate your conclusion cleanly."],
+    prompt: "Should we invest two days in refactoring legacy code before adding new features?",
+    sample: "Yes, we should refactor first. Tightly coupled code slows down every upcoming sprint. For example, last month a two-hour change took two days because of hidden dependencies. So spending two days cleaning it now will save us weeks later."
+  },
+  {
+    name: "STAR (Behavioral Interviews & Achievements)",
+    steps: ["S — Situation: Set brief context (1 sentence).", "T — Task: What was your specific responsibility?", "A — Action: What concrete steps did YOU take?", "R — Result: Share measurable impact."],
+    prompt: "Tell me about a time you resolved a high-pressure production issue.",
+    sample: "During a peak release, checkout latency spiked 300%. I was responsible for diagnosing the root cause. I analyzed cloud traces, isolated an unindexed query, and deployed a hotfix with a feature flag. Latency returned to under 120ms within twenty minutes."
+  },
+  {
+    name: "Past – Present – Future (Status Updates)",
+    steps: ["Past: What we finished recently.", "Present: Where things stand right now.", "Future: Immediate next milestone or blocker."],
+    prompt: "Give a 45-second project status update to your manager.",
+    sample: "Yesterday we completed IAM validation and merged the Terraform PR. Right now, QA is running end-to-end smoke tests in staging. Once they sign off at 4 PM, we'll be ready for tomorrow's production rollout."
+  },
+  {
+    name: "Rule of 3 (Persuasive Proposals)",
+    steps: ["Group your message into exactly 3 memorable points: e.g., Speed, Safety, Cost.", "Signpost with 'First..., Second..., Finally...' so listeners follow effortlessly."],
+    prompt: "Pitch adopting automated CI/CD checks to your team.",
+    sample: "Automated CI gives us three clear wins. First, it catches syntax and security issues in minutes. Second, it removes manual deployment stress on Fridays. Finally, it frees engineers to focus on building features."
+  }
+];
+
+const ROLEPLAYS = [
+  { title: "1. Daily Standup Blocker", role: "Senior Developer → Scrum Team", scenario: "You finished API integration, but you're blocked waiting for firewall rules from InfoSec.", phrases: ["I'm currently blocked on...", "To mitigate the delay, I've...", "Could we escalate this if...?"] },
+  { title: "2. Diplomatic Deadline Pushback", role: "Developer → Product Manager", scenario: "PM asks to add a big reporting screen two days before release. Push back constructively with options.", phrases: ["I see the value in this; however...", "The trade-off would be...", "A pragmatic option is to ship X now and defer Y."] },
+  { title: "3. Explaining a Production Outage", role: "Lead Dev → Stakeholders", scenario: "An external API timed out for 12 minutes. Explain calmly what happened, the fix, and prevention.", phrases: ["Here is a concise summary...", "We've already mitigated the immediate impact...", "For long-term remediation, we're adding..."] },
+  { title: "4. Clarifying Ambiguous Requirements", role: "Engineer → Business Analyst", scenario: "A Jira story lacks edge-case rules for failed payments. Ask crisp WH & modal questions.", phrases: ["Just to make sure we're on the same page...", "What should happen when...?", "Could you confirm whether...?"] },
+  { title: "5. Hosting a Cross-Team Sync", role: "Meeting Host → 5 Teammates", scenario: "Open the call smoothly, keep a side debate on track, and wrap up with clear owners.", phrases: ["Let's get the ball rolling...", "Great point—let's take that detail offline.", "To wrap up, who's accountable for...?"] },
+  { title: "6. Career Growth & Feedback Check-in", role: "Employee → Engineering Manager", scenario: "Highlight two recent wins concisely and ask for candid advice on reaching the next level.", phrases: ["Over the past quarter, I've focused on...", "I'd appreciate your candid feedback on...", "Where could I create bigger impact?"] }
+];
+
+// ==================== DATA: PHONETICS & PRONUNCIATION ====================
+const IPA_SOUNDS = [
+  { sym: "/θ/", label: "Voiceless TH", ex: "think, through, method", tip: "Place the tip of your tongue gently BETWEEN your upper and lower front teeth and blow soft air—don't say 'tink' or 'sink'." },
+  { sym: "/ð/", label: "Voiced TH", ex: "this, that, gather", tip: "Same tongue-between-teeth position as /θ/, but vibrate your vocal cords (feel your throat hum)—avoid hard 'd'." },
+  { sym: "/v/", label: "Labiodental V", ex: "validate, very, voice", tip: "Touch your TOP front teeth lightly onto your BOTTOM lip and vibrate. Keep lips unrounded (unlike W)." },
+  { sym: "/w/", label: "Rounded W", ex: "workflow, week, wait", tip: "Round both lips tightly into a small 'O' (no teeth touching lips!), then glide open." },
+  { sym: "/ɪ/", label: "Short I", ex: "ship, live, bit, build", tip: "Relax your lips and tongue; keep the sound quick and crisp—do not stretch it." },
+  { sym: "/iː/", label: "Long EE", ex: "sheep, leave, beat, team", tip: "Pull corners of your mouth into a slight smile and hold the sound noticeably longer." },
+  { sym: "/æ/", label: "Flat A", ex: "cache, stack, plan, bad", tip: "Drop your jaw wider and push tongue forward/down—wider than 'bed'." },
+  { sym: "/e/", label: "Short E", ex: "check, metric, bed, send", tip: "Mouth half-open and relaxed; shorter and less wide than /æ/." },
+  { sym: "/ə/", label: "Schwa (uh)", ex: "a-bout, col-LAB-uh-rate", tip: "English's most common sound! Completely relaxed, ultra-short 'uh' on unstressed syllables." },
+  { sym: "/ʒ/", label: "Soft ZH", ex: "measure, provision, version", tip: "Make a 'sh' shape, then turn your voice ON so it buzzes smoothly like 'vi-zhun'." },
+  { sym: "/ʃ/", label: "Crisp SH", ex: "ship, schedule, ensure", tip: "Round lips slightly and push steady air through—softer than 'ch', sharper than 's'." },
+  { sym: "/ɜːr/", label: "R-colored ER", ex: "server, work, urgent, learn", tip: "Curl the tip of your tongue slightly back without touching the roof of your mouth." }
+];
+
+const MINIMAL_PAIRS = [
+  ["ship", "sheep"], ["live", "leave"], ["vet", "wet"], ["vine", "wine"],
+  ["think", "sink"], ["three", "tree"], ["bat", "bet"], ["bad", "bed"],
+  ["pull", "pool"], ["full", "fool"], ["cheap", "sheep"], ["pat", "bat"],
+  ["rice", "rise"], ["cap", "cab"], ["fan", "van"], ["coat", "caught"]
+];
+
+const STRESS_SHIFTS = [
+  { word: "Record", noun: "RE-cord (a log/file)", verb: "re-CORD (to capture audio)" },
+  { word: "Progress", noun: "PRO-gress (advancement)", verb: "pro-GRESS (to move forward)" },
+  { word: "Project", noun: "PRO-ject (a planned initiative)", verb: "pro-JECT (to forecast/display)" },
+  { word: "Present", noun: "PRE-sent (a gift / now)", verb: "pre-SENT (to deliver a talk)" },
+  { word: "Contract", noun: "CON-tract (an agreement)", verb: "con-TRACT (to shrink/sign)" },
+  { word: "Update", noun: "UP-date (the latest status)", verb: "up-DATE (to refresh data)" }
+];
+
+const SILENT_LETTERS = [
+  { word: "Subtle", silent: "b", say: "SUT-ul" },
+  { word: "Debt", silent: "b", say: "DET" },
+  { word: "Receipt", silent: "p", say: "ri-SEET" },
+  { word: "Rapport", silent: "t", say: "ra-POR" },
+  { word: "Wednesday", silent: "d", say: "WENZ-day" },
+  { word: "Mortgage", silent: "t", say: "MOR-gij" },
+  { word: "Column", silent: "n", say: "KOL-um" },
+  { word: "Resign", silent: "g", say: "ri-ZINE" },
+  { word: "Listen", silent: "t", say: "LIS-un" },
+  { word: "Island", silent: "s", say: "EYE-lund" }
+];
+
+const CONNECTED_SPEECH = [
+  { written: "Put it off", spoken: "Pu-di-toff", tip: "Consonant 't' links smoothly into vowels 'i' and 'o' (soft flap 'd' in fast speech)." },
+  { written: "Did you check?", spoken: "Did-joo check?", tip: "d + y naturally blends into a soft 'j' sound in everyday English." },
+  { written: "Want to align", spoken: "Wanna align (casual) / Wan-tuh align (work)", tip: "Keep 'to' short and unstressed ('tuh') so your key verbs stand out." },
+  { written: "Next sprint", spoken: "Nek-sprint", tip: "When 't' sits between two consonants (k-t-s), native speakers soften or drop it." },
+  { written: "Check it out", spoken: "Che-ki-tout", tip: "Link words together smoothly instead of pausing robotically after each word." }
+];
+
+const CHECKLIST_BLOCKS = [
+  { id: "b1", time: "0–5 min", title: "Vocabulary & Memory Hooks", tab: "vocab" },
+  { id: "b2", time: "5–10 min", title: "PDF Grammar Rule & Mistake Fixes", tab: "grammar" },
+  { id: "b3", time: "10–15 min", title: "WH & Modal Verb Rapid-Fire", tab: "grammar" },
+  { id: "b4", time: "15–19 min", title: "Idioms, Slang & Phrasal Verbs", tab: "vocab" },
+  { id: "b5", time: "19–24 min", title: "12 Tenses Workout (Daily 8)", tab: "grammar" },
+  { id: "b6", time: "24–28 min", title: "Voice Pronunciation & Shadowing Lab", tab: "phonetics" },
+  { id: "b7", time: "28–30 min", title: "Mini Speaking Challenge & Feedback", tab: "speaking" }
+];
+
+// ==================== APP STATE ====================
+const STORAGE_KEY = "daily_english_coach_v2";
+let state = loadState();
+let currentCardIdx = 0;
+let speechRate = 1.0;
+let timerSeconds = 30 * 60;
+let timerInterval = null;
+let speakTimerSec = 60;
+let speakTimerInterval = null;
+let tenseMode = "daily8";
+let slangFilter = "all";
+let quizAnswers = {};
+let linkDrillAnswers = {};
+let earQuizState = { pairIdx: 0, targetIdx: 0, correct: 0, total: 0, answered: false };
+let activeRecognition = null;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved.days)) return saved;
+  } catch (e) {}
+  return {
+    theme: "light",
+    activeDay: 1,
+    apiKey: "",
+    voiceName: "",
+    days: JSON.parse(JSON.stringify(BASE_DAYS)),
+    checked: {},        // { "1": ["b1","b2"] }
+    mastered: {},       // { "Collaborate": true }
+    completedDates: []  // ["2027-01-01"]
+  };
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function getActiveDayObj() {
+  return state.days.find(d => d.day === state.activeDay) || state.days[0];
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+// ==================== SPEECH SYNTHESIS ====================
+function getPreferredVoice() {
+  const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  if (!voices.length) return null;
+  if (state.voiceName) {
+    const exact = voices.find(v => v.name === state.voiceName);
+    if (exact) return exact;
+  }
+  return voices.find(v => /en-US|en-GB/i.test(v.lang) && /Google|Natural|Samantha|Daniel/i.test(v.name))
+      || voices.find(v => /^en/i.test(v.lang))
+      || voices[0];
+}
+
+function speakText(text, rate = speechRate, onEnd = null) {
+  if (!("speechSynthesis" in window)) {
+    showToast("Speech audio not supported in this browser.");
+    return;
+  }
+  speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = "en-US";
+  utt.rate = rate;
+  const v = getPreferredVoice();
+  if (v) utt.voice = v;
+  if (onEnd) utt.onend = onEnd;
+  speechSynthesis.speak(utt);
+}
+
+function populateVoices() {
+  const sel = document.getElementById("voiceSelect");
+  if (!sel || !("speechSynthesis" in window)) return;
+  const voices = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+  sel.innerHTML = `<option value="">Auto (Best English Voice)</option>` +
+    voices.map(v => `<option value="${v.name}" ${state.voiceName === v.name ? "selected" : ""}>${v.name} (${v.lang})</option>`).join("");
+}
+
+function playBeep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine"; osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + 0.45);
+  } catch (e) {}
+}
+
+// ==================== RENDERERS ====================
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.getElementById("btnTheme").textContent = state.theme === "dark" ? "☀️" : "🌙";
+}
+
+function renderDayStrip() {
+  const strip = document.getElementById("dayStrip");
+  strip.innerHTML = state.days.map(d => {
+    const done = (state.checked[d.day] || []).length === CHECKLIST_BLOCKS.length;
+    return `<button class="day-pill ${d.day === state.activeDay ? "active" : ""} ${done ? "done" : ""}" data-day="${d.day}">Day ${d.day}</button>`;
+  }).join("");
+  strip.querySelectorAll(".day-pill").forEach(btn => {
+    btn.onclick = () => {
+      state.activeDay = Number(btn.dataset.day);
+      currentCardIdx = 0;
+      saveState();
+      renderAll();
+    };
+  });
+}
+
+function calcStreak() {
+  const dates = [...new Set(state.completedDates)].sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 0;
+  const today = new Date();
+  for (let i = 0; i < dates.length; i++) {
+    const expected = new Date(today);
+    expected.setDate(today.getDate() - i);
+    const iso = expected.toISOString().slice(0, 10);
+    if (dates.includes(iso)) streak++;
+    else if (i === 0) {
+      // Allow streak if completed yesterday
+      const yest = new Date(today); yest.setDate(today.getDate() - 1);
+      if (!dates.includes(yest.toISOString().slice(0, 10))) break;
+    } else break;
+  }
+  return Math.max(streak, dates.length > 0 ? 1 : 0);
+}
+
+function renderToday() {
+  const d = getActiveDayObj();
+  document.getElementById("todayDaySubtitle").textContent = `Day ${d.day}: ${d.title}`;
+  document.getElementById("todayPdfFocus").textContent = d.pdfFocus;
+
+  const doneList = state.checked[d.day] || [];
+  const pct = Math.round((doneList.length / CHECKLIST_BLOCKS.length) * 100);
+  document.getElementById("statTodayPct").textContent = pct + "%";
+  document.getElementById("statMastered").textContent = Object.keys(state.mastered).filter(k => state.mastered[k]).length;
+  document.getElementById("statStreak").textContent = calcStreak() + " 🔥";
+
+  const container = document.getElementById("checklistContainer");
+  container.innerHTML = CHECKLIST_BLOCKS.map(b => {
+    const isChecked = doneList.includes(b.id);
+    return `
+      <div class="check-item ${isChecked ? "checked" : ""}" data-bid="${b.id}">
+        <div class="check-box">${isChecked ? "✓" : ""}</div>
+        <div style="flex:1;">
+          <div style="font-weight:700; font-size:14px;">${b.title}</div>
+          <div class="muted">${b.time}</div>
+        </div>
+        <button class="btn-chip go-tab-btn" data-gotab="${b.tab}">Open →</button>
+      </div>`;
+  }).join("");
+
+  container.querySelectorAll(".check-item").forEach(el => {
+    el.onclick = (e) => {
+      if (e.target.classList.contains("go-tab-btn")) {
+        switchMainTab(e.target.dataset.gotab);
+        return;
+      }
+      const bid = el.dataset.bid;
+      const arr = state.checked[d.day] || [];
+      const idx = arr.indexOf(bid);
+      if (idx >= 0) arr.splice(idx, 1); else arr.push(bid);
+      state.checked[d.day] = arr;
+      if (arr.length === CHECKLIST_BLOCKS.length) {
+        const todayIso = new Date().toISOString().slice(0, 10);
+        if (!state.completedDates.includes(todayIso)) state.completedDates.push(todayIso);
+        showToast("🎉 Day " + d.day + " complete! Streak updated!");
+      }
+      saveState();
+      renderDayStrip();
+      renderToday();
+    };
+  });
+
+  document.getElementById("pdfLibraryList").innerHTML = PDF_LIBRARY.map(p => `
+    <div class="item-row" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <div style="font-weight:700; font-size:13px;">📄 ${p.name}</div>
+        <div class="muted" style="font-size:12px;">${p.desc}</div>
+      </div>
+      <a class="btn-chip secondary" href="${p.url}" target="_blank" rel="noopener">Open</a>
+    </div>
+  `).join("");
+}
+
+function renderVocab() {
+  const d = getActiveDayObj();
+  const words = d.vocab;
+  if (currentCardIdx >= words.length) currentCardIdx = 0;
+  const w = words[currentCardIdx];
+  const isMastered = !!state.mastered[w.word];
+
+  document.getElementById("cardCounter").textContent = `Card ${currentCardIdx + 1} of ${words.length}`;
+  const inner = document.getElementById("flashcardInner");
+  inner.classList.remove("flipped");
+
+  document.getElementById("flashcardFront").innerHTML = `
+    <div class="space-between">
+      <span class="badge badge-primary">${w.pos}</span>
+      <span class="badge ${isMastered ? "badge-success" : "badge-warn"}">${isMastered ? "✓ Mastered" : "Tap card to flip"}</span>
+    </div>
+    <div style="text-align:center; padding:14px 0;">
+      <div class="word-big">${w.word}</div>
+      <div class="ipa-text">${w.ipa}</div>
+      <div class="stress-pill">${w.stress}</div>
+    </div>
+    <div class="space-between">
+      <button class="btn btn-tonal btn-sm" id="btnCardSpeakNorm">🔊 1.0x</button>
+      <button class="btn btn-outline btn-sm" id="btnCardSpeakSlow">🐢 0.75x</button>
+      <button class="btn ${isMastered ? "btn-secondary" : "btn-outline"} btn-sm" id="btnCardMaster">${isMastered ? "✓ Mastered" : "Mark Mastered"}</button>
+    </div>
+  `;
+
+  document.getElementById("flashcardBack").innerHTML = `
+    <div>
+      <div class="space-between">
+        <strong style="font-size:16px; color:var(--primary);">${w.word}</strong>
+        <button class="btn btn-tonal btn-sm" id="btnCardSpeakEx">🔊 Example</button>
+      </div>
+      <div style="font-size:14px; margin-top:6px;"><strong>Meaning:</strong> ${w.meaning}</div>
+      <div style="font-size:13px; margin-top:6px; font-style:italic;">"${w.example}"</div>
+      <div style="font-size:12px; margin-top:8px;">
+        <span class="fix-bad">❌ ${w.bad}</span> → <span class="fix-good">✅ ${w.good}</span>
+      </div>
+      <div class="remember-box">💡 <strong>Remember:</strong> ${w.remember}</div>
+    </div>
+    <div class="muted" style="text-align:center; font-size:11px; margin-top:6px;">Tap card to flip back</div>
+  `;
+
+  document.getElementById("btnCardSpeakNorm").onclick = (e) => { e.stopPropagation(); speakText(w.word, 1.0); };
+  document.getElementById("btnCardSpeakSlow").onclick = (e) => { e.stopPropagation(); speakText(w.word, 0.75); };
+  document.getElementById("btnCardSpeakEx").onclick = (e) => { e.stopPropagation(); speakText(w.example, speechRate); };
+  document.getElementById("btnCardMaster").onclick = (e) => {
+    e.stopPropagation();
+    state.mastered[w.word] = !state.mastered[w.word];
+    saveState();
+    renderVocab();
+    renderToday();
+  };
+
+  const masteredCount = words.filter(x => state.mastered[x.word]).length;
+  document.getElementById("dayMasteryBadge").textContent = `${masteredCount}/${words.length} Mastered`;
+
+  document.getElementById("dayWordList").innerHTML = words.map((item, idx) => `
+    <div class="item-row space-between" style="cursor:pointer;" onclick="jumpToCard(${idx})">
+      <div>
+        <strong>${item.word}</strong> <span class="muted">(${item.stress})</span>
+        <div class="muted" style="font-size:12px;">${item.meaning}</div>
+      </div>
+      <span class="badge ${state.mastered[item.word] ? "badge-success" : "badge-primary"}">${state.mastered[item.word] ? "✓" : "View"}</span>
+    </div>
+  `).join("");
+
+  // No Very List
+  document.getElementById("noVeryList").innerHTML = NO_VERY_LIST.map(n => `
+    <div class="item-row space-between">
+      <div style="flex:1;">
+        <div><span class="fix-bad">${n.weak}</span> → <span class="fix-good">${n.strong}</span></div>
+        <div class="muted" style="font-size:12px;">"${n.ex}"</div>
+      </div>
+      <button class="btn-icon" onclick="speakText('${n.ex.replace(/'/g, "\\'")}')">🔊</button>
+    </div>
+  `).join("");
+
+  renderSlangList();
+}
+
+window.jumpToCard = function(idx) {
+  currentCardIdx = idx;
+  renderVocab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+function renderSlangList() {
+  const filtered = slangFilter === "all" ? SLANG_ITEMS : SLANG_ITEMS.filter(s => s.cat === slangFilter);
+  document.getElementById("slangList").innerHTML = filtered.map(s => `
+    <div class="card" style="padding:13px; margin-bottom:10px;">
+      <div class="space-between">
+        <strong style="font-size:15px; color:var(--primary);">${s.phrase}</strong>
+        <div class="flex-row">
+          <span class="badge ${s.cat === 'slang' ? 'badge-warn' : s.cat === 'corporate' ? 'badge-primary' : 'badge-secondary'}">${s.tone}</span>
+          <button class="btn-icon" style="width:30px; height:30px; font-size:13px;" onclick="speakText('${(s.phrase + '. ' + s.ex).replace(/'/g, "\\'")}')">🔊</button>
+        </div>
+      </div>
+      <div style="font-size:13px; margin-top:4px;">${s.meaning}</div>
+      <div class="muted" style="font-size:12px; margin-top:4px; font-style:italic;">"${s.ex}"</div>
+    </div>
+  `).join("");
+}
+
+function renderGrammar() {
+  const d = getActiveDayObj();
+
+  // Link Words Ref
+  document.getElementById("linkWordsRef").innerHTML = LINK_CATEGORIES.map(c => `
+    <div class="item-row">
+      <div style="font-weight:700; font-size:14px; color:var(--primary);">${c.cat}</div>
+      <div style="font-size:13px; font-weight:600; margin:3px 0;">${c.words}</div>
+      <div class="muted" style="font-size:12px; font-style:italic;">"${c.ex}"</div>
+    </div>
+  `).join("");
+
+  // Link Words Drill
+  let drillCorrect = 0;
+  document.getElementById("linkDrillContainer").innerHTML = LINK_DRILLS.map((dr, i) => {
+    const picked = linkDrillAnswers[i];
+    if (picked === dr.ans) drillCorrect++;
+    return `
+      <div class="item-row">
+        <div style="font-size:14px; font-weight:600; margin-bottom:8px;">${i + 1}. ${dr.sent}</div>
+        <div class="flex-row">
+          ${dr.opts.map(o => {
+            let cls = "btn-chip";
+            if (picked) {
+              if (o === dr.ans) cls += " primary";
+              else if (o === picked) cls += " badge-error";
+            }
+            return `<button class="${cls}" onclick="pickLinkDrill(${i}, '${o}')">${o}</button>`;
+          }).join("")}
+        </div>
+        ${picked ? `<div style="font-size:12px; margin-top:6px; color:${picked === dr.ans ? 'var(--success)' : 'var(--error)'};">
+          ${picked === dr.ans ? "✅ Correct!" : "❌ Answer: " + dr.ans} — ${dr.why}
+        </div>` : ""}
+      </div>
+    `;
+  }).join("");
+  document.getElementById("linkDrillScore").textContent = `${drillCorrect}/${LINK_DRILLS.length}`;
+
+  // Day Grammar Rule
+  const gr = d.grammarRule;
+  document.getElementById("dayGrammarRuleCard").innerHTML = `
+    <div class="card-header">
+      <h3 class="card-title">📘 Day ${d.day} Rule: ${gr.title}</h3>
+      <span class="badge badge-primary">Core Rule</span>
+    </div>
+    <div class="item-row" style="font-weight:700; color:var(--primary);">${gr.formula}</div>
+    <p style="font-size:14px; margin:8px 0;">${gr.explanation}</p>
+    <div class="fix-bad">❌ ${gr.bad}</div>
+    <div class="fix-good mt-8">✅ ${gr.good}</div>
+  `;
+
+  // Top 10 Mistakes
+  document.getElementById("topMistakesList").innerHTML = TOP_MISTAKES.map((m, i) => `
+    <div class="item-row">
+      <div class="fix-bad">${i + 1}. ❌ ${m.bad}</div>
+      <div class="fix-good">✅ ${m.good}</div>
+      <div class="muted" style="font-size:12px; margin-top:2px;">${m.why}</div>
+    </div>
+  `).join("");
+
+  // 12 Tenses
+  const tList = tenseMode === "daily8" ? ALL_TENSES.filter(t => t.daily8) : ALL_TENSES;
+  document.getElementById("tensesList").innerHTML = tList.map((t, idx) => `
+    <div class="item-row space-between">
+      <div style="flex:1;">
+        <div><strong>${idx + 1}. ${t.name}</strong> <span class="badge badge-primary">${t.signal}</span></div>
+        <div class="muted" style="font-size:12px;">Formula: ${t.formula}</div>
+        <div style="font-size:14px; margin-top:4px;">"${t.ex}"</div>
+      </div>
+      <button class="btn-icon" onclick="speakText('${t.ex.replace(/'/g, "\\'")}')">🔊</button>
+    </div>
+  `).join("");
+
+  // WH & Modals
+  document.getElementById("whList").innerHTML = d.whQuestions.map((item, i) => `
+    <details>
+      <summary>
+        <span>${i + 1}. ${item.q}</span>
+        <button class="btn-icon" style="width:28px; height:28px; font-size:12px;" onclick="event.preventDefault(); speakText('${item.q.replace(/'/g, "\\'")}')">🔊</button>
+      </summary>
+      <div class="muted mt-8" style="font-size:13px;"><strong>Model Answer:</strong> ${item.a}</div>
+    </details>
+  `).join("");
+
+  document.getElementById("modalList").innerHTML = d.modalQuestions.map((item, i) => `
+    <details>
+      <summary>
+        <span>${i + 1}. ${item.q}</span>
+        <button class="btn-icon" style="width:28px; height:28px; font-size:12px;" onclick="event.preventDefault(); speakText('${item.q.replace(/'/g, "\\'")}')">🔊</button>
+      </summary>
+      <div class="muted mt-8" style="font-size:13px;"><strong>Model Answer:</strong> ${item.a}</div>
+    </details>
+  `).join("");
+
+  renderQuiz();
+}
+
+window.pickLinkDrill = function(idx, opt) {
+  linkDrillAnswers[idx] = opt;
+  renderGrammar();
+};
+
+function renderQuiz() {
+  let score = 0;
+  document.getElementById("quizContainer").innerHTML = QUIZ_QUESTIONS.map((q, qi) => {
+    const picked = quizAnswers[qi];
+    if (picked === q.ans) score++;
+    return `
+      <div style="margin-bottom:14px;">
+        <div style="font-weight:700; font-size:14px; margin-bottom:7px;">${qi + 1}. ${q.q}</div>
+        ${q.opts.map((opt, oi) => {
+          let cls = "quiz-opt";
+          if (picked !== undefined) {
+            if (oi === q.ans) cls += " correct";
+            else if (oi === picked) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="answerQuiz(${qi}, ${oi})">${opt}</button>`;
+        }).join("")}
+        ${picked !== undefined ? `<div class="muted" style="font-size:12px;">💡 ${q.exp}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+  document.getElementById("quizScoreBadge").textContent = `Score: ${score}/${QUIZ_QUESTIONS.length}`;
+}
+window.answerQuiz = function(qi, oi) {
+  quizAnswers[qi] = oi;
+  renderQuiz();
+};
+
+function renderSpeaking() {
+  const d = getActiveDayObj();
+  document.getElementById("frameworksList").innerHTML = FRAMEWORKS.map(f => `
+    <div class="card">
+      <h3 class="card-title mb-8">🧩 ${f.name}</h3>
+      ${f.steps.map(s => `<div style="font-size:13px; margin-bottom:4px;">• ${s}</div>`).join("")}
+      <div class="item-row mt-8">
+        <div style="font-size:12px; font-weight:700; color:var(--primary);">PRACTICE PROMPT:</div>
+        <div style="font-size:13px;">${f.prompt}</div>
+      </div>
+      <details>
+        <summary><span>See Model Answer</span><span class="badge badge-secondary">Tap</span></summary>
+        <p style="font-size:13px; margin:8px 0;">"${f.sample}"</p>
+        <button class="btn btn-tonal btn-sm" onclick="speakText('${f.sample.replace(/'/g, "\\'")}')">🔊 Listen to Model</button>
+      </details>
+    </div>
+  `).join("");
+
+  document.getElementById("roleplayList").innerHTML = ROLEPLAYS.map(r => `
+    <div class="card">
+      <div class="space-between">
+        <h3 class="card-title">🎭 ${r.title}</h3>
+        <span class="badge badge-primary">${r.role}</span>
+      </div>
+      <p style="font-size:13px; margin:8px 0;">${r.scenario}</p>
+      <div class="item-row">
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Power Openers:</div>
+        ${r.phrases.map(p => `<div style="font-size:13px;">• <em>"${p}"</em></div>`).join("")}
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("todayChallengePrompt").innerHTML = `
+    <div style="font-size:12px; font-weight:700; color:var(--primary);">DAY ${d.day} SPEAKING CHALLENGE</div>
+    <div style="font-size:14px; margin-top:4px;">${d.challenge}</div>
+  `;
+  document.getElementById("coachModeBadge").textContent = state.apiKey ? "✨ Gemini AI Active" : "Smart Offline Coach";
+}
+
+function renderPhonetics() {
+  const d = getActiveDayObj();
+
+  // IPA Grid
+  document.getElementById("ipaGrid").innerHTML = IPA_SOUNDS.map((s, idx) => `
+    <div class="ipa-tile" onclick="selectIpa(${idx})">
+      <div class="ipa-sym">${s.sym}</div>
+      <div style="font-size:11px; font-weight:700;">${s.label}</div>
+      <div class="ipa-ex">${s.ex.split(",")[0]}</div>
+    </div>
+  `).join("");
+
+  // Minimal Pairs List
+  document.getElementById("minimalPairsList").innerHTML = MINIMAL_PAIRS.map((p, i) => `
+    <div class="item-row space-between">
+      <span style="font-weight:700;">${i + 1}. ${p[0]}  /  ${p[1]}</span>
+      <div class="flex-row">
+        <button class="btn-chip" onclick="speakText('${p[0]}', 0.85)">🔊 ${p[0]}</button>
+        <button class="btn-chip" onclick="speakText('${p[1]}', 0.85)">🔊 ${p[1]}</button>
+      </div>
+    </div>
+  `).join("");
+
+  renderEarQuiz();
+
+  // Day Word Stress
+  document.getElementById("dayStressList").innerHTML = d.vocab.map(w => `
+    <div class="item-row space-between">
+      <div>
+        <strong>${w.word}</strong> — <span style="color:var(--primary); font-weight:700;">${w.stress}</span>
+        <div class="ipa-text" style="font-size:12px;">${w.ipa}</div>
+      </div>
+      <div class="flex-row">
+        <button class="btn-chip" onclick="speakText('${w.word}', 0.7)">🐢 0.7x</button>
+        <button class="btn-chip primary" onclick="speakText('${w.word}', 1.0)">🔊 1.0x</button>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("stressShiftList").innerHTML = STRESS_SHIFTS.map(s => `
+    <div class="item-row">
+      <div class="space-between">
+        <strong>${s.word}</strong>
+        <button class="btn-chip" onclick="speakText('The ${s.word.toLowerCase()} is ready. Please ${s.word.toLowerCase()} it now.', 0.85)">🔊 Hear Both</button>
+      </div>
+      <div style="font-size:13px; margin-top:4px;"><strong>Noun:</strong> ${s.noun} &nbsp;|&nbsp; <strong>Verb:</strong> ${s.verb}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("silentLettersList").innerHTML = SILENT_LETTERS.map(s => `
+    <div class="item-row space-between">
+      <div><strong>${s.word}</strong> <span class="badge badge-error">Silent '${s.silent}'</span> → <strong>${s.say}</strong></div>
+      <button class="btn-chip" onclick="speakText('${s.word}', 0.8)">🔊</button>
+    </div>
+  `).join("");
+
+  // Shadowing
+  document.getElementById("shadowSentenceBox").innerHTML = `
+    <div style="font-weight:700; color:var(--primary); margin-bottom:6px;">Day ${d.day} Shadowing Sentence:</div>
+    <div>${d.shadowing.marked}</div>
+    <div class="muted mt-8" style="font-size:12px;">Pause briefly at <strong>/</strong> and lower your pitch smoothly at <strong>↘</strong>.</div>
+  `;
+
+  document.getElementById("connectedSpeechList").innerHTML = CONNECTED_SPEECH.map(c => `
+    <div class="item-row">
+      <div class="space-between">
+        <div><strong>${c.written}</strong> → <span style="color:var(--secondary); font-weight:700;">"${c.spoken}"</span></div>
+        <button class="btn-chip" onclick="speakText('${c.written}', 0.95)">🔊</button>
+      </div>
+      <div class="muted" style="font-size:12px; margin-top:3px;">${c.tip}</div>
+    </div>
+  `).join("");
+}
+
+window.selectIpa = function(idx) {
+  const s = IPA_SOUNDS[idx];
+  document.querySelectorAll(".ipa-tile").forEach((el, i) => el.classList.toggle("active", i === idx));
+  document.getElementById("ipaDetailBox").innerHTML = `
+    <div class="space-between">
+      <strong style="font-size:16px; color:var(--primary);">${s.sym} — ${s.label}</strong>
+      <button class="btn btn-primary btn-sm" onclick="speakText('${s.ex}', 0.8)">🔊 Hear Examples</button>
+    </div>
+    <div style="font-size:14px; margin:6px 0;"><strong>Examples:</strong> ${s.ex}</div>
+    <div style="font-size:13px;"><strong>👄 Mouth & Tongue Tip:</strong> ${s.tip}</div>
+  `;
+  speakText(s.ex, 0.8);
+};
+
+function renderEarQuiz() {
+  const pair = MINIMAL_PAIRS[earQuizState.pairIdx];
+  document.getElementById("earQuizScore").textContent = `${earQuizState.correct}/${earQuizState.total}`;
+  document.getElementById("earQuizChoices").innerHTML = pair.map((w, idx) => `
+    <button class="btn btn-outline" style="flex:1; font-size:16px;" onclick="guessEarWord(${idx})">${w}</button>
+  `).join("");
+}
+window.guessEarWord = function(idx) {
+  if (earQuizState.answered) return;
+  earQuizState.answered = true;
+  earQuizState.total++;
+  const pair = MINIMAL_PAIRS[earQuizState.pairIdx];
+  const target = pair[earQuizState.targetIdx];
+  const fb = document.getElementById("earQuizFeedback");
+  if (idx === earQuizState.targetIdx) {
+    earQuizState.correct++;
+    fb.style.color = "var(--success)";
+    fb.textContent = `✅ Spot on! The word was "${target}".`;
+  } else {
+    fb.style.color = "var(--error)";
+    fb.textContent = `❌ Good try! It was "${target}" (not "${pair[idx]}"). Listen again to compare.`;
+  }
+  renderEarQuiz();
+};
+
+function nextEarPair() {
+  earQuizState.pairIdx = (earQuizState.pairIdx + 1) % MINIMAL_PAIRS.length;
+  earQuizState.targetIdx = Math.random() < 0.5 ? 0 : 1;
+  earQuizState.answered = false;
+  document.getElementById("earQuizFeedback").textContent = "";
+  renderEarQuiz();
+  speakText(MINIMAL_PAIRS[earQuizState.pairIdx][earQuizState.targetIdx], 0.9);
+}
+
+// ==================== MICROPHONE / SPEECH RECOGNITION ====================
+function startMic(btnEl, onResult) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    showToast("Microphone dictation requires Chrome on HTTPS. You can still type below!");
+    return;
+  }
+  if (activeRecognition) {
+    activeRecognition.stop();
+    activeRecognition = null;
+    btnEl.classList.remove("mic-pulse");
+    return;
+  }
+  const rec = new SR();
+  rec.lang = "en-US";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+  activeRecognition = rec;
+  btnEl.classList.add("mic-pulse");
+  const origText = btnEl.textContent;
+  btnEl.textContent = "🔴 Listening...";
+
+  rec.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    onResult(transcript);
+  };
+  rec.onerror = (e) => showToast("Mic error: " + e.error + ". Ensure HTTPS & Allow Mic.");
+  rec.onend = () => {
+    btnEl.classList.remove("mic-pulse");
+    btnEl.textContent = origText;
+    activeRecognition = null;
+  };
+  rec.start();
+}
+
+// ==================== AI SPEAKING COACH (GEMINI API + SMART OFFLINE) ====================
+async function analyzeSpeech() {
+  const text = document.getElementById("coachInput").value.trim();
+  const box = document.getElementById("coachFeedbackBox");
+  if (!text) { showToast("Speak or type at least one sentence first."); return; }
+
+  const d = getActiveDayObj();
+  if (state.apiKey) {
+    box.innerHTML = `<div class="item-row">✨ Analyzing with Gemini AI...</div>`;
+    try {
+      const prompt = `You are a warm, crisp English speaking coach for a software engineer. Day ${d.day} target words: ${d.vocab.map(v=>v.word).join(", ")}.
+User said: "${text}"
+Respond in clean HTML (no markdown fences) with:
+1) <strong>Your Sentence:</strong> ...
+2) <strong>Natural Polished Version:</strong> ...
+3) <strong>Why (2-3 brief bullets):</strong> grammar, word choice, or filler fixes
+4) <strong>Encouragement & Score (out of 10):</strong>`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reply) {
+        box.innerHTML = `<div class="item-row" style="border-left:4px solid var(--secondary);">${reply.replace(/\n/g, "<br>")}</div>`;
+        return;
+      }
+    } catch (e) {
+      showToast("Gemini API unreachable—using Smart Offline Coach.");
+    }
+  }
+
+  // Smart Offline Grammar & Fluency Analyzer
+  const notes = [];
+  let polished = text;
+  const rules = [
+    { re: /\bi am agree\b/gi, rep: "I agree", why: "Drop 'am' before the verb 'agree'." },
+    { re: /\bdidn't went\b/gi, rep: "didn't go", why: "Use base verb 'go' after 'didn't'." },
+    { re: /\bcollaborated together\b/gi, rep: "collaborated", why: "'Collaborate' already means working together." },
+    { re: /\bdiscuss about\b/gi, rep: "discuss", why: "'Discuss' doesn't need 'about'." },
+    { re: /\brevert back\b/gi, rep: "get back", why: "Use 'get back to you' or 'reply' instead of 'revert back'." },
+    { re: /\bprepone\b/gi, rep: "move up", why: "'Move up' is understood globally." },
+    { re: /\bvery important\b/gi, rep: "crucial", why: "Upgraded 'very important' → 'crucial'." },
+    { re: /\bvery fast\b/gi, rep: "rapid", why: "Upgraded 'very fast' → 'rapid'." },
+    { re: /\bvery big\b/gi, rep: "substantial", why: "Upgraded 'very big' → 'substantial'." },
+    { re: /\bvery busy\b/gi, rep: "swamped", why: "Upgraded 'very busy' → 'swamped'." },
+    { re: /\bwhy you didn't\b/gi, rep: "why didn't you", why: "Put auxiliary 'didn't' before subject 'you'." },
+    { re: /\bput off it\b/gi, rep: "put it off", why: "Place pronoun 'it' between 'put' and 'off'." },
+    { re: /\bdespite of\b/gi, rep: "despite", why: "Never use 'of' after 'despite'." }
+  ];
+  rules.forEach(r => {
+    if (r.re.test(polished)) {
+      polished = polished.replace(r.re, r.rep);
+      notes.push(r.why);
+    }
+  });
+
+  const usedVocab = d.vocab.map(v => v.word).filter(w => new RegExp("\\b" + w.slice(0, -1), "i").test(text));
+  const fillers = (text.match(/\b(um|uh|actually|basically|like)\b/gi) || []).length;
+  if (fillers > 1) notes.push(`Noticed ${fillers} filler words (um/actually/basically)—try a calm 1-second pause instead.`);
+  if (usedVocab.length) notes.push(`Great job weaving in today's vocabulary: ${usedVocab.join(", ")}!`);
+  else notes.push(`Try adding 1–2 words from Day ${d.day}: ${d.vocab.slice(0, 3).map(v => v.word).join(", ")}.`);
+  if (!/[?]/.test(text)) notes.push("Tip: Add one polite modal question (e.g., 'Could you walk me through...?') to complete the challenge.");
+
+  box.innerHTML = `
+    <div class="item-row" style="border-left:4px solid var(--primary);">
+      <div><strong>Your Sentence:</strong> ${text}</div>
+      <div class="mt-8"><strong>Natural Version:</strong> <span class="fix-good">${polished}</span></div>
+      <div class="mt-8"><strong>Coach Notes:</strong></div>
+      <ul style="margin:4px 0 0 18px; padding:0; font-size:13px;">
+        ${notes.map(n => `<li>${n}</li>`).join("")}
+      </ul>
+    </div>
+  `;
+}
+
+// ==================== GENERATE AI DAY ====================
+async function generateNextDay() {
+  const nextNum = state.days.length + 1;
+  if (state.apiKey) {
+    showToast("✨ Generating Day " + nextNum + " with Gemini...");
+    try {
+      const prompt = `Generate Day ${nextNum} JSON for a Senior Software Engineer's Daily English Coach app. Return ONLY raw valid JSON (no markdown) matching this exact schema:
+{"day":${nextNum},"title":"Short Theme","pdfFocus":"AI Custom • Day ${nextNum}","grammarRule":{"title":"Rule Name","formula":"Formula","explanation":"1 sentence","bad":"wrong example","good":"correct example"},"vocab":[{"word":"Word","pos":"verb","ipa":"/ipa/","stress":"STRESS-guide","meaning":"clear meaning","example":"tech work example","bad":"wrong usage","good":"right usage","remember":"catchy mnemonic"}],"whQuestions":[{"q":"...","a":"..."}],"modalQuestions":[{"q":"...","a":"..."}],"shadowing":{"marked":"Sentence with / and ↘","clean":"Plain sentence"},"challenge":"2-3 sentence speaking task"}
+Include 5 vocab items, 3 whQuestions, 3 modalQuestions.`;
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const jsonMatch = raw.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        const parsed = JSON.parse(jsonMatch[0]);
+        parsed.day = nextNum;
+        state.days.push(parsed);
+        state.activeDay = nextNum;
+        currentCardIdx = 0;
+        saveState();
+        renderAll();
+        showToast("✨ Day " + nextNum + " created with Gemini!");
+        return;
+      }
+    } catch (e) {
+      showToast("API error—unlocking built-in Bonus Day instead.");
+    }
+  }
+
+  // Fallback: Unlock built-in bonus day or prompt for API key
+  const idx = (nextNum - 8) % BONUS_AI_POOL.length;
+  const clone = JSON.parse(JSON.stringify(BONUS_AI_POOL[idx]));
+  clone.day = nextNum;
+  clone.pdfFocus = `Bonus Day ${nextNum} • Add API Key in ⚙️ for custom AI days`;
+  state.days.push(clone);
+  state.activeDay = nextNum;
+  currentCardIdx = 0;
+  saveState();
+  renderAll();
+  showToast(`🎉 Unlocked Day ${nextNum}: ${clone.title}!`);
+}
+
+// ==================== READ DAY ALOUD SCRIPT ====================
+function readCurrentDayAloud() {
+  const d = getActiveDayObj();
+  const script = [
+    `Welcome to Day ${d.day}: ${d.title}.`,
+    `Let's practice today's vocabulary.`,
+    ...d.vocab.map((w, i) => `Word ${i + 1}: ${w.word}. It means ${w.meaning} For example: ${w.example} Remember: ${w.remember}`),
+    `Today's grammar rule is ${d.grammarRule.title}. ${d.grammarRule.explanation} Say: ${d.grammarRule.good}`,
+    `Now try answering these questions out loud.`,
+    ...d.whQuestions.map(x => x.q),
+    ...d.modalQuestions.map(x => x.q),
+    `Finally, repeat today's shadowing sentence after me: ${d.shadowing.clean}`
+  ].join(" ");
+
+  document.getElementById("btnStopReadAloud").classList.remove("hidden");
+  speakText(script, speechRate, () => {
+    document.getElementById("btnStopReadAloud").classList.add("hidden");
+  });
+}
+
+// ==================== SHADOWING ACCURACY CHECK ====================
+function compareShadowing(spoken) {
+  const d = getActiveDayObj();
+  const cleanTarget = d.shadowing.clean.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(/\s+/).filter(Boolean);
+  const spokenSet = new Set(spoken.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(/\s+/).filter(Boolean));
+  let hits = 0;
+  const highlighted = d.shadowing.clean.split(/\s+/).map(orig => {
+    const norm = orig.toLowerCase().replace(/[^a-z0-9']/g, "");
+    if (spokenSet.has(norm)) { hits++; return `<span class="word-hit">${orig}</span>`; }
+    return `<span class="word-miss">${orig}</span>`;
+  }).join(" ");
+  const acc = Math.round((hits / cleanTarget.length) * 100);
+  document.getElementById("shadowResultBox").innerHTML = `
+    <div class="item-row">
+      <div class="space-between">
+        <strong>Accuracy Score: ${acc}%</strong>
+        <span class="badge ${acc >= 80 ? 'badge-success' : acc >= 55 ? 'badge-warn' : 'badge-error'}">${hits}/${cleanTarget.length} words matched</span>
+      </div>
+      <div style="margin-top:8px; font-size:14px;">${highlighted}</div>
+      <div class="muted mt-8" style="font-size:12px;">Heard: "${spoken}"</div>
+    </div>
+  `;
+}
+
+// ==================== NAVIGATION & EVENTS ====================
+function switchMainTab(tabName) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+  document.getElementById("tab-" + tabName).classList.remove("hidden");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function wireSubTabs(wrapperId, prefix) {
+  const wrap = document.getElementById(wrapperId);
+  wrap.querySelectorAll(".sub-tab").forEach(btn => {
+    btn.onclick = () => {
+      wrap.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      wrap.querySelectorAll(".sub-tab").forEach(b => {
+        const panel = document.getElementById(prefix + "-" + b.dataset.sub);
+        if (panel) panel.classList.toggle("hidden", b !== btn);
+      });
+    };
+  });
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+  const s = String(timerSeconds % 60).padStart(2, "0");
+  document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+  const pct = ((30 * 60 - timerSeconds) / (30 * 60)) * 100;
+  document.getElementById("timerProgress").style.width = pct + "%";
+}
+
+function renderAll() {
+  applyTheme();
+  renderDayStrip();
+  renderToday();
+  renderVocab();
+  renderGrammar();
+  renderSpeaking();
+  renderPhonetics();
+}
+
+// ==================== INIT ====================
+document.addEventListener("DOMContentLoaded", () => {
+  // Main Nav
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.onclick = () => switchMainTab(btn.dataset.tab);
+  });
+
+  // Sub Tabs
+  wireSubTabs("vocabSubTabs", "vocab");
+  wireSubTabs("grammarSubTabs", "grammar");
+  wireSubTabs("speakingSubTabs", "speaking");
+  wireSubTabs("phoneticsSubTabs", "phonetics");
+
+  // Slang Filter
+  document.querySelectorAll("#slangFilters .sub-tab").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("#slangFilters .sub-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      slangFilter = btn.dataset.filter;
+      renderSlangList();
+    };
+  });
+
+  // Flashcard Flip & Nav
+  document.getElementById("flashcardInner").onclick = () => {
+    document.getElementById("flashcardInner").classList.toggle("flipped");
+  };
+  document.getElementById("btnPrevCard").onclick = () => {
+    const len = getActiveDayObj().vocab.length;
+    currentCardIdx = (currentCardIdx - 1 + len) % len;
+    renderVocab();
+  };
+  document.getElementById("btnNextCard").onclick = () => {
+    const len = getActiveDayObj().vocab.length;
+    currentCardIdx = (currentCardIdx + 1) % len;
+    renderVocab();
+  };
+
+  // 30-Min Timer
+  document.getElementById("btnTimerToggle").onclick = (e) => {
+    if (timerInterval) {
+      clearInterval(timerInterval); timerInterval = null;
+      e.target.textContent = "▶ Resume";
+    } else {
+      e.target.textContent = "⏸ Pause";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) { timerSeconds--; updateTimerUI(); }
+        else { clearInterval(timerInterval); timerInterval = null; playBeep(); showToast("🎉 30-Minute Session Complete!"); }
+      }, 1000);
+    }
+  };
+  document.getElementById("btnTimerReset").onclick = () => {
+    clearInterval(timerInterval); timerInterval = null;
+    timerSeconds = 30 * 60;
+    document.getElementById("btnTimerToggle").textContent = "▶ Start";
+    updateTimerUI();
+  };
+
+  // 60-Second Speaking Timer
+  const updSpeakTimer = () => {
+    document.getElementById("speakTimerDisp").textContent = `00:${String(speakTimerSec).padStart(2, "0")}`;
+  };
+  document.getElementById("btnSpeakTimerToggle").onclick = (e) => {
+    if (speakTimerInterval) {
+      clearInterval(speakTimerInterval); speakTimerInterval = null;
+      e.target.textContent = "▶ Resume";
+    } else {
+      if (speakTimerSec === 0) speakTimerSec = 60;
+      e.target.textContent = "⏸ Pause";
+      speakTimerInterval = setInterval(() => {
+        if (speakTimerSec > 0) { speakTimerSec--; updSpeakTimer(); }
+        else { clearInterval(speakTimerInterval); speakTimerInterval = null; playBeep(); e.target.textContent = "▶ Start 60s"; showToast("⏱️ 60 seconds up! Great job!"); }
+      }, 1000);
+    }
+  };
+  document.getElementById("btnSpeakTimerReset").onclick = () => {
+    clearInterval(speakTimerInterval); speakTimerInterval = null;
+    speakTimerSec = 60;
+    document.getElementById("speakTimerDisp").textContent = "01:00";
+    document.getElementById("btnSpeakTimerToggle").textContent = "▶ Start 60s";
+  };
+
+  // Read Aloud & Speed
+  document.getElementById("btnReadDayAloud").onclick = readCurrentDayAloud;
+  document.getElementById("btnStopReadAloud").onclick = () => {
+    speechSynthesis.cancel();
+    document.getElementById("btnStopReadAloud").classList.add("hidden");
+  };
+  document.querySelectorAll(".speed-btn").forEach(btn => {
+    btn.onclick = () => {
+      speechRate = parseFloat(btn.dataset.speed);
+      document.querySelectorAll(".speed-btn").forEach(b => {
+        b.classList.remove("primary"); b.style.background = ""; b.style.color = "";
+      });
+      btn.classList.add("primary"); btn.style.background = "#fff"; btn.style.color = "#1E296B";
+      showToast(`Voice speed set to ${speechRate}x`);
+    };
+  });
+
+  // Tenses Toggle
+  document.getElementById("btnDaily8").onclick = () => {
+    tenseMode = "daily8";
+    document.getElementById("btnDaily8").classList.add("primary");
+    document.getElementById("btnAll12").classList.remove("primary");
+    renderGrammar();
+  };
+  document.getElementById("btnAll12").onclick = () => {
+    tenseMode = "all12";
+    document.getElementById("btnAll12").classList.add("primary");
+    document.getElementById("btnDaily8").classList.remove("primary");
+    renderGrammar();
+  };
+
+  // Quiz Reset
+  document.getElementById("btnResetQuiz").onclick = () => { quizAnswers = {}; renderQuiz(); };
+
+  // Speaking Coach Mic & Analyze
+  document.getElementById("btnMicCoach").onclick = (e) => {
+    startMic(e.target, (txt) => {
+      const ta = document.getElementById("coachInput");
+      ta.value = ta.value ? ta.value + " " + txt : txt;
+    });
+  };
+  document.getElementById("btnClearCoach").onclick = () => {
+    document.getElementById("coachInput").value = "";
+    document.getElementById("coachFeedbackBox").innerHTML = "";
+  };
+  document.getElementById("btnAnalyzeSpeech").onclick = analyzeSpeech;
+
+  // Ear Quiz & Shadowing Buttons
+  document.getElementById("btnPlayEarWord").onclick = () => {
+    speakText(MINIMAL_PAIRS[earQuizState.pairIdx][earQuizState.targetIdx], 0.95);
+  };
+  document.getElementById("btnSlowEarWord").onclick = () => {
+    speakText(MINIMAL_PAIRS[earQuizState.pairIdx][earQuizState.targetIdx], 0.68);
+  };
+  document.getElementById("btnNextEarPair").onclick = nextEarPair;
+
+  document.getElementById("btnShadowSlow").onclick = () => speakText(getActiveDayObj().shadowing.clean, 0.75);
+  document.getElementById("btnShadowNormal").onclick = () => speakText(getActiveDayObj().shadowing.clean, 1.0);
+  document.getElementById("btnShadowMic").onclick = (e) => {
+    startMic(e.target, (txt) => compareShadowing(txt));
+  };
+
+  // Top Bar Actions
+  document.getElementById("btnTheme").onclick = () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState(); applyTheme();
+  };
+  document.getElementById("btnAddAiDay").onclick = generateNextDay;
+
+  // Settings Modal
+  const modal = document.getElementById("settingsModal");
+  document.getElementById("btnSettings").onclick = () => {
+    document.getElementById("apiKeyInput").value = state.apiKey || "";
+    populateVoices();
+    modal.classList.add("open");
+  };
+  document.getElementById("btnCloseSettings").onclick = () => modal.classList.remove("open");
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
+
+  document.getElementById("btnSaveApiKey").onclick = () => {
+    state.apiKey = document.getElementById("apiKeyInput").value.trim();
+    saveState();
+    renderSpeaking();
+    showToast(state.apiKey ? "✨ Gemini API Key saved locally!" : "Switched to Offline Coach.");
+    modal.classList.remove("open");
+  };
+  document.getElementById("btnClearApiKey").onclick = () => {
+    state.apiKey = "";
+    document.getElementById("apiKeyInput").value = "";
+    saveState();
+    renderSpeaking();
+    showToast("API Key removed.");
+  };
+  document.getElementById("voiceSelect").onchange = (e) => {
+    state.voiceName = e.target.value;
+    saveState();
+    speakText("Voice preference updated.", speechRate);
+  };
+  document.getElementById("btnResetProgress").onclick = () => {
+    if (confirm("Reset all streaks, mastered cards, and checkboxes?")) {
+      state.checked = {}; state.mastered = {}; state.completedDates = [];
+      saveState(); renderAll(); modal.classList.remove("open");
+      showToast("Progress reset.");
+    }
+  };
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.onvoiceschanged = populateVoices;
+    populateVoices();
+  }
+
+  updateTimerUI();
+  renderAll();
+});
+</script>
+</body>
+</html>
